@@ -22,6 +22,7 @@ la esp32 es un microcontrolador que nos ayudara como el cerebro que hará los ca
 
 ### IMU 
 <img width="365" height="741" alt="MPUs" src="https://github.com/user-attachments/assets/438229b1-ced1-46d0-a63c-b508d71f506a" />
+
 las Imu o unidades de medicion inercial nos ayudan a medir diferentes parametros como el movimiento, la aceleración y la orientación de un objeto en el espacio, hay de varios tipos algunos incluso traen consigo magnetometros para leer el campo magnetico y servir como una brujula que apunta hacia el norte, existen modulos llamados MPU en este caso estan los MPU-6500, MPU-6050 ...
 
 ### Motores 
