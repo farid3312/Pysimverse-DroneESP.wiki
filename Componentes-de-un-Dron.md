@@ -19,7 +19,11 @@ Teniendo todos estos componentes podemos construir nuestro primer dron de bajo c
 
 Pero antes de la construcción se debe tener en cuenta para qué sirve cada uno de los componentes electrónicos. De esta manera entenderemos el funcionamiento de un dron en conjunto con la parte física, y podremos adaptarlo a nuestra manera y gusto.
 
-Antes de empezar, también se debe tener en cuenta para qué quieres el dron, ya que así podrás construir el mejor dron posible para cada escenario. Para ello, ten en cuenta factores como:
+---
+
+## Consideraciones previas
+
+Antes de empezar, se debe tener en cuenta para qué quieres el dron, ya que así podrás construir el mejor dron posible para cada escenario. Para ello, ten en cuenta factores como:
 
 - Eficiencia
 - Tiempo de vuelo
@@ -117,3 +121,109 @@ La elección del motor se basa en qué área quieras emplearlo: si es para fotog
 Para tener más ideas sobre los motores, consultar páginas como:
 
 - https://www.ligpower.com/blog/fpv-drone-motor-sizes-guide.html
+
+---
+
+## ESC o variadores
+
+Los ESC (Electronic Speed Controller) o variadores son los encargados de controlar la velocidad y la dirección de los motores brushless. Reciben una señal desde el controlador de vuelo —en este caso la ESP32-S3 con el firmware esp-fc / Betaflight— y conmutan la energía de la batería entre las tres fases del motor para hacerlo girar.
+
+Características importantes a tener en cuenta:
+
+- **Corriente continua y pico:** deben soportar la corriente que consume el motor. Si se quedan cortos, pueden calentarse o quemarse.
+- **Voltaje soportado:** normalmente se especifican para 2S, 3S, 4S, 6S, etc. Debe coincidir con la batería que vas a usar.
+- **Protocolo de comunicación:** PWM, OneShot, Multishot, DShot150/300/600. DShot es digital, más rápido y confiable.
+- **Firmware:** BLHeli_S, BLHeli_32, AM32, Bluejay, entre otros. Algunos permiten telemetría, freno, dirección invertida y configuración avanzada.
+- **Tipo:** individuales (uno por motor) o 4 en 1 (una sola placa para los cuatro motores).
+- **BEC integrado:** algunos ESC incluyen un regulador que entrega 5 V o 12 V para alimentar la controladora o periféricos.
+
+Para un primer dron, un ESC 4 en 1 suele simplificar el cableado. Es importante calibrarlos o configurarlos según el protocolo que use el firmware, verificar la polaridad, usar condensadores si hay picos de voltaje y mantener una buena ventilación.
+
+---
+
+## PDB (placa de distribución de energía)
+
+La PDB (Power Distribution Board) o placa de distribución de energía se encarga de repartir la energía de la batería hacia los ESC, la controladora y otros componentes. También puede incluir reguladores de voltaje (BEC), filtros para reducir ruido eléctrico y sensores de corriente o voltaje.
+
+Funciones comunes:
+
+- Distribuir los polos positivo y negativo de la batería.
+- Integrar reguladores de 5 V y/o 12 V para alimentar la ESP32-S3, la IMU, el receptor, el speaker, etc.
+- Incluir un sensor de corriente para telemetría.
+- Incorporar filtros LC o condensadores para estabilizar la energía.
+
+En builds modernas, muchas veces el ESC 4 en 1 ya integra la función de PDB, por lo que no siempre es necesario usar una placa separada. Si usas una PDB independiente, revisa que soporte la corriente total del dron, que las pistas sean lo suficientemente gruesas y que las soldaduras estén bien hechas. Nunca inviertas la polaridad.
+
+---
+
+## Hélices
+
+Las hélices son las que convierten la rotación del motor en empuje. Su elección afecta directamente la eficiencia, la velocidad, la maniobrabilidad y el tiempo de vuelo.
+
+Aspectos importantes:
+
+- **Diámetro y paso:** normalmente se expresan como `diámetro x paso x número de aspas`. Por ejemplo, una hélice `5045x3` tiene 5.0 pulgadas de diámetro, 4.5 pulgadas de paso y 3 aspas.
+- **Número de aspas:** menos aspas suelen dar más eficiencia; más aspas dan más empuje y respuesta, pero consumen más.
+- **Material:** plástico, nylon reforzado, fibra de carbono. Las de nylon o policarbonato son comunes en FPV.
+- **Dirección:** existen hélices CW (horario) y CCW (antihorario). Deben montarse en el motor correspondiente.
+- **Balanceo:** hélices desbalanceadas generan vibraciones que afectan la IMU y el control de vuelo.
+- **Compatibilidad:** deben ir acordes al tamaño del motor, los KV y el voltaje de la batería. Una hélice demasiado grande puede sobrecargar el motor y el ESC.
+
+Para un primer dron, conviene empezar con hélices de paso moderado y material resistente a impactos.
+
+---
+
+## Baterías
+
+La batería es la fuente de energía del dron. En la mayoría de drones de bajo coste se usan baterías LiPo (polímero de litio), aunque también existen Li-Ion y LiHV.
+
+Conceptos clave:
+
+- **Celdas en serie (S):** cada celda LiPo tiene un voltaje nominal de 3.7 V, máximo de 4.2 V y mínimo recomendado de 3.0 a 3.5 V.  
+  - 3S = 11.1 V nominal  
+  - 4S = 14.8 V nominal  
+  - 6S = 22.2 V nominal
+- **Capacidad (mAh):** indica cuánta energía puede almacenar. A mayor capacidad, más tiempo de vuelo, pero también más peso.
+- **Tasa de descarga (C):** indica cuánta corriente puede entregar de forma segura. Por ejemplo, una batería de 1500 mAh y 100C puede entregar teóricamente 150 A.
+- **Conectores:** XT30, XT60, XT90, entre otros. Deben coincidir con el resto del dron.
+- **Seguridad:** usa siempre un cargador balanceador, no descargues por debajo del mínimo, almacena las baterías a ~3.8 V por celda, no las perfores ni las expongas al calor, y cárgalas en una bolsa ignífuga.
+
+La elección de la batería depende del peso total, los motores, los ESC y el tiempo de vuelo deseado.
+
+---
+
+## Speaker
+
+El speaker o buzzer es un pequeño altavoz que se usa para emitir alertas y dar feedback durante el vuelo. En Betaflight se conoce como beeper y permite identificar estados como:
+
+- Dron armado o desarmado.
+- Batería baja.
+- Pérdida de señal del receptor.
+- Modo de vuelo activado.
+- Localización del dron si se pierde.
+
+Tipos:
+
+- **Buzzer activo:** emite un tono fijo cuando se le aplica voltaje.
+- **Buzzer pasivo:** necesita una señal PWM para generar diferentes tonos.
+- **Speaker dedicado:** puede reproducir tonos más complejos, pero consume más.
+
+Debe conectarse a un pin del controlador o a la placa controladora, respetando el voltaje y la corriente. Si consume más de lo que el pin puede entregar, se necesita un transistor o driver. Ubícalo en un lugar donde el sonido no quede bloqueado por la estructura.
+
+---
+
+## Enlaces útiles
+
+- Firmware esp-fc para ESP32:  
+  https://github.com/rtlopez/esp-fc
+- Guía de tamaños de motores FPV:  
+  https://www.ligpower.com/blog/fpv-drone-motor-sizes-guide.html
+- Betaflight:  
+  https://betaflight.com/
+- BLHeli / AM32 / Bluejay (firmware para ESC):  
+  https://github.com/am32-firmware/AM32  
+  https://github.com/bluejay-esc/Bluejay
+
+---
+
+> Nota: Antes de soldar y ensamblar, verifica la compatibilidad entre la ESP32-S3, el firmware esp-fc, los ESC, la IMU, la batería y las hélices. Un error de polaridad o de voltaje puede dañar componentes.
