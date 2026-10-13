@@ -14,6 +14,7 @@ teniendo todos estos componentes podemos contruir nuestro primer drone de bajo c
 
 Pero antes de la construccion se deben tener encuenta para que sirve cada uno de los componentes electronicos y de esta manera entender el funcionamiento de un dron en conjunto con la parte fisica entenderemos y adaptaremos el dron a nuestra manera y gusto.
 
+Antes de empezar se debe tener encuenta para que quieres el drone para construir el mejor drone posible para cada escenario, para ello ten encuenta los factores como eficiencia, tiempo de vuelo, carga, acorbacias, los escenarios que quieres utilizarlo.
 ### ESP32 -s3 
 
 <img width="757" height="1600" alt="esp32s3" src="https://github.com/user-attachments/assets/b5b9241d-550c-4ba7-bf25-660c266bb9af" />
