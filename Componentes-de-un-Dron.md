@@ -220,9 +220,6 @@ Debe conectarse a un pin del controlador o a la placa controladora, respetando e
   https://www.ligpower.com/blog/fpv-drone-motor-sizes-guide.html
 - Betaflight:  
   https://betaflight.com/
-- BLHeli / AM32 / Bluejay (firmware para ESC):  
-  https://github.com/am32-firmware/AM32  
-  https://github.com/bluejay-esc/Bluejay
 
 ---
 
