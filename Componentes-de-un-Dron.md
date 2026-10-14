@@ -1,4 +1,4 @@
-# Construcción de un dron de bajo coste con ESP32-S3
+# Componentes de un dron de bajo coste con ESP32-S3
 
 Existen múltiples componentes que se pueden integrar para construir un dron. Podemos colocarles diferentes tipos de cámaras, dispositivos GPS, sensores como LiDARs, infrarrojos, servomotores, entre muchos más.
 
