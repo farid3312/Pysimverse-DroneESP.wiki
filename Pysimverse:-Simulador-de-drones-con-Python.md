@@ -126,6 +126,8 @@ Para ejecutar un script, activa el entorno y lánzalo desde la raíz del reposit
 
 python .\templates\first_flight.py
 
+```
+
 Los ejemplos de Pysimverse requieren que el simulador esté disponible y conectado. Los scripts de MediaPipe requieren cámara y modelos .task en models/. Los de control físico requieren también la ESP32, el puerto serial correcto (por defecto COM3) y el firmware cargado.
 
 Nota: Pysimverse es una herramienta educativa. Este repositorio no implementa un firmware completo de vuelo para drones reales; el simulador es el entorno de práctica y experimentación.
