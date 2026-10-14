@@ -10,8 +10,8 @@ La idea central es simple: **practicar primero en el simulador y construir despu
 
 | Sección | Descripción |
 | --- | --- |
-| [Construcción de un dron de bajo coste con ESP32-S3](Componentes de un Dron) | Componentes principales, materiales, consideraciones previas y enlaces útiles. |
-| [Pysimverse: Simulador de drones con Python](Pysimverse-Simulador-de-drones-con-Python) | Qué es Pysimverse, para qué sirve y cómo se integra con este repositorio. |
+| [[Componentes de un Dron]] | Componentes principales, materiales, consideraciones previas y enlaces útiles. |
+| [[Pysimverse: Simulador de drones con Python]] | Qué es Pysimverse, para qué sirve y cómo se integra con este repositorio. |
 
 ---
 
