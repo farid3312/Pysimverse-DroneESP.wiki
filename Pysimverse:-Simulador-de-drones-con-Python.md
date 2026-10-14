@@ -1,4 +1,4 @@
-# Pysimverse: Simulador de drones con Python
+# Pysimverse:
 
 > Página de la wiki dedicada a **Pysimverse**, el simulador que se usa en este proyecto para practicar control de drones, visión por computadora y misiones autónomas antes de pasar al hardware físico.
 
