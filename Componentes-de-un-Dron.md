@@ -57,7 +57,9 @@ Para nuestro caso, le cargaremos un firmware que hará que se pueda programar co
 
 ## IMU
 
-<img width="365" height="741" alt="MPUs" src="https://github.com/user-attachments/assets/438229b1-ced1-46d0-a63c-b508d71f506a" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/438229b1-ced1-46d0-a63c-b508d71f506a" alt="Módulos IMU MPU" width="300">
+</p>
 
 Las IMU o unidades de medición inercial nos ayudan a medir diferentes parámetros como el movimiento, la aceleración y la orientación de un objeto en el espacio.
 
@@ -67,7 +69,9 @@ Hay de varios tipos; algunos incluso traen consigo magnetómetros para leer el c
 
 ## Motores
 
-<img width="940" height="803" alt="motoresBrushless1307" src="https://github.com/user-attachments/assets/66ad664f-5382-4f99-8822-b89dd40fcb7f" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/66ad664f-5382-4f99-8822-b89dd40fcb7f" alt="Motor brushless 1307" width="400">
+</p>
 
 En este caso, la elección de unos buenos motores es importante y se deben tener en cuenta diversos aspectos, como:
 
@@ -82,7 +86,9 @@ Iniciaremos poco a poco.
 
 ### Tipos de motores
 
-<img width="1105" height="487" alt="motoresBrushlesBrushed" src="https://github.com/user-attachments/assets/58788bb0-dc01-4c92-b7d9-58a16c93155c" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/58788bb0-dc01-4c92-b7d9-58a16c93155c" alt="Comparación motores brushless y brushed" width="600">
+</p>
 
 En este caso hay 2 tipos de motores que se emplean en drones: los brushless o los brushed. Para entenderlos de una manera más fácil y entendible: los que emplean escobillas y los que no.
 
@@ -94,7 +100,9 @@ Estos motores giran gracias a que funcionan con 3 bobinas y emplean el uso de im
 
 ### Tamaño del estator y los KV
 
-<img width="536" height="482" alt="estator" src="https://github.com/user-attachments/assets/28e877ee-c601-4841-860c-9e5dffe1e57b" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/28e877ee-c601-4841-860c-9e5dffe1e57b" alt="Estator de motor" width="400">
+</p>
 
 Para seleccionar un buen motor y construir un dron según su requerimiento, se debe tener presente el tamaño del estator, pues este nos indica las dimensiones del motor.
 
@@ -130,7 +138,9 @@ Para tener más ideas sobre los motores, consultar páginas como:
 
 ## ESC o variadores
 
-<img width="1360" height="431" alt="esc" src="https://github.com/user-attachments/assets/ccebcf77-6608-42a2-9cb1-811eefa44898" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ccebcf77-6608-42a2-9cb1-811eefa44898" alt="ESC o variadores" width="700">
+</p>
 
 Los ESC (Electronic Speed Controller) o variadores son los encargados de controlar la velocidad y la dirección de los motores brushless. Reciben una señal desde el controlador de vuelo —en este caso la ESP32-S3 con el firmware esp-fc / Betaflight— y conmutan la energía de la batería entre las tres fases del motor para hacerlo girar.
 
@@ -149,7 +159,9 @@ Para un primer dron, un ESC 4 en 1 suele simplificar el cableado. Es importante 
 
 ## PDB (placa de distribución de energía)
 
-<img width="1457" height="1600" alt="pdb" src="https://github.com/user-attachments/assets/a7a802ac-8543-4d35-b6f3-49635196ab59" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a7a802ac-8543-4d35-b6f3-49635196ab59" alt="PDB placa de distribución de energía" width="350">
+</p>
 
 La PDB (Power Distribution Board) o placa de distribución de energía se encarga de repartir la energía de la batería hacia los ESC, la controladora y otros componentes. También puede incluir reguladores de voltaje (BEC), filtros para reducir ruido eléctrico y sensores de corriente o voltaje.
 
@@ -166,7 +178,9 @@ En builds modernas, muchas veces el ESC 4 en 1 ya integra la función de PDB, po
 
 ## Hélices
 
-<img width="967" height="1030" alt="elices" src="https://github.com/user-attachments/assets/c4f2b62f-fba4-4808-b480-7c0cd26142c0" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c4f2b62f-fba4-4808-b480-7c0cd26142c0" alt="Hélices para dron" width="400">
+</p>
 
 Las hélices son las que convierten la rotación del motor en empuje. Su elección afecta directamente la eficiencia, la velocidad, la maniobrabilidad y el tiempo de vuelo.
 
@@ -185,7 +199,9 @@ Para un primer dron, conviene empezar con hélices de paso moderado y material r
 
 ## Baterías
 
-<img width="899" height="1599" alt="bateriaslipo" src="https://github.com/user-attachments/assets/64801356-a871-4801-aa81-b9e66335e01e" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/64801356-a871-4801-aa81-b9e66335e01e" alt="Baterías LiPo" width="300">
+</p>
 
 La batería es la fuente de energía del dron. En la mayoría de drones de bajo coste se usan baterías LiPo (polímero de litio), aunque también existen Li-Ion y LiHV.
 
@@ -206,7 +222,9 @@ La elección de la batería depende del peso total, los motores, los ESC y el ti
 
 ## Speaker
 
-<img width="1000" height="872" alt="speaker" src="https://github.com/user-attachments/assets/2aaa5d24-b3ba-4314-85a6-e71f082ca867" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2aaa5d24-b3ba-4314-85a6-e71f082ca867" alt="Speaker o buzzer" width="400">
+</p>
 
 El speaker o buzzer es un pequeño altavoz que se usa para emitir alertas y dar feedback durante el vuelo. En Betaflight se conoce como beeper y permite identificar estados como:
 
