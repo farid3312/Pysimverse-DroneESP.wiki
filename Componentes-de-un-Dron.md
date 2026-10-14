@@ -35,7 +35,9 @@ Antes de empezar, se debe tener en cuenta para qué quieres el dron, ya que así
 
 ## ESP32-S3
 
-<img width="757" height="1600" alt="esp32s3" src="https://github.com/user-attachments/assets/b5b9241d-550c-4ba7-bf25-660c266bb9af" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b5b9241d-550c-4ba7-bf25-660c266bb9af" alt="ESP32-S3" width="300">
+</p>
 
 La ESP32-S3 es un microcontrolador que nos ayudará como el cerebro que hará los cálculos necesarios para leer datos como los de la IMU y, de esta manera, lograr controlar cada uno de los motores. Esto nos permitirá volar el dron de manera segura y sin destruirlo en el intento.
 
