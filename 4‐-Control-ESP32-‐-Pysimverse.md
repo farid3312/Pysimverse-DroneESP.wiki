@@ -39,7 +39,10 @@ Para ambos joysticks, conecta **VCC a 3.3 V** y **GND a GND**. En la pantalla OL
 
 imagen de ejemplo en protoboard:
 
-![Ejemplo del montaje del control ESP32 sobre una protoboard] <img width="1500" height="1500" alt="image" src="https://github.com/user-attachments/assets/5d31904f-59ec-4a5f-a4f0-af1df002876c" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5d31904f-59ec-4a5f-a4f0-af1df002876c" alt="Control en protoboard" width="300">
+</p>
+
 
 ## Cómo funciona el control
 
@@ -117,9 +120,13 @@ El armado requiere que el throttle esté por debajo del umbral definido en el sc
 ## Esquemático y diseño de la PCB
 
 El esquemático siguiente representa las conexiones entre la ESP32, los dos módulos de joystick, la pantalla OLED y el conector USB. Úsalo como referencia de cableado y contrasta cada conexión con el pinout de los componentes físicos antes de alimentar el circuito.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/8307ba7d-05c7-4f77-ba14-0161407a38d3" alt="esquematico pcb control" width="300">
+</p>
 
-![Esquemático del mando ESP32 con joysticks, pantalla OLED y conexiones de alimentación](../images/squematico%20Control.png)
 
 La imagen de la PCB muestra la forma de la placa y la ubicación prevista de los componentes para construir el mando. Es una referencia visual del diseño: antes de fabricar, verifica el enrutado, las reglas eléctricas, las dimensiones y la correspondencia de huellas en el proyecto de diseño electrónico.
 
-![Vista del diseño de la PCB del mando ESP32 y distribución prevista de sus componentes](../images/PCBControlESP32.png)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/09cda14d-034d-40de-adff-fe8e5c03fcbe" alt="diseño pcb control" width="300">
+</p>
