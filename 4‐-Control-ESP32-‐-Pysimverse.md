@@ -39,7 +39,7 @@ Para ambos joysticks, conecta **VCC a 3.3 V** y **GND a GND**. En la pantalla OL
 
 imagen de ejemplo en protoboard:
 
-![Ejemplo del montaje del control ESP32 sobre una protoboard](../images/ProtoboardControl.jpeg)
+![Ejemplo del montaje del control ESP32 sobre una protoboard] <img width="1500" height="1500" alt="image" src="https://github.com/user-attachments/assets/5d31904f-59ec-4a5f-a4f0-af1df002876c" />
 
 ## Cómo funciona el control
 
