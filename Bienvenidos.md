@@ -39,7 +39,7 @@ Este repositorio explora el camino desde la simulación hasta el hardware real:
 
 ## ¿Cómo empezar?
 
-1. Revisa la sección de **Construcción de un dron de bajo coste** para conocer los componentes.
+1. Revisa la sección de **Componentes de un dron** para conocer los componentes.
 2. Lee la página de **Pysimverse** para entender el simulador y cómo se usa en este repositorio.
 3. Explora las misiones en `templates/` y `misiones/` del repositorio.
 4. Sigue el progreso del proyecto en la sección de **Video de demostración** del README principal.
