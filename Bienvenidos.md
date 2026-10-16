@@ -2,7 +2,7 @@
 
 Bienvenido a la wiki del proyecto **Pysimverse DroneESP**, un espacio educativo y experimental para aprender control de drones combinando simulación, Python, visión por computadora y hardware de bajo coste.
 
-La idea central es simple: **practicar primero en el simulador y construir después**. Aquí encontrarás documentación sobre los componentes del dron, el uso del simulador Pysimverse, el mando físico basado en ESP32-S3 y las misiones de visión artificial que se han desarrollado.
+La idea central es simple: **practicar primero en el simulador y construir después**. Aquí encontrarás documentación sobre los componentes del dron, el uso del simulador Pysimverse, el mando físico basado en ESP32 y las misiones de visión artificial que se han desarrollado.
 
 ---
 
