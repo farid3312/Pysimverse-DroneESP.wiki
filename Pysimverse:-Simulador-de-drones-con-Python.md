@@ -7,11 +7,11 @@
 
 ## ¿Qué es Pysimverse?
 
-**Pysimverse** es un simulador de drones basado en Python, diseñado específicamente para el desarrollo de programación y robótica. Permite escribir y probar código Python para controlar un dron virtual sin necesidad de comprar hardware real, arriesgarse a choques o preocuparse por baterías[reference:0][reference:1].
+**Pysimverse** es un simulador de drones basado en Python, diseñado específicamente para el desarrollo de programación y robótica. Permite escribir y probar código Python para controlar un dron virtual sin necesidad de comprar hardware real, arriesgarse a choques o preocuparse por baterías.
 
-Fue creado por **Murtaza Hassan** (conocido por sus tutoriales de visión por computadora y robótica) y nació como respuesta a la frustración de que muchos drones educativos, como el DJI Tello, dejaron de producirse[reference:2].
+Fue creado por **Murtaza Hassan** (conocido por sus tutoriales de visión por computadora y robótica) y nació como respuesta a la frustración de que muchos drones educativos, como el DJI Tello, dejaron de producirse.
 
-El simulador está disponible de forma gratuita en [pysimverse.com](https://pysimverse.com/) y también como paquete de Python en [PyPI](https://pypi.org/project/pysimverse/)[reference:3].
+El simulador está disponible de forma gratuita en [pysimverse.com](https://pysimverse.com/) y también como paquete de Python en [PyPI](https://pypi.org/project/pysimverse/).
 
 ---
 
@@ -22,7 +22,7 @@ Pysimverse sirve para:
 - **Aprender programación de drones con Python** sin riesgo de dañar hardware.
 - **Practicar control de vuelo** (despegue, aterrizaje, movimientos en 3D, giros, velocidad).
 - **Desarrollar y probar algoritmos de visión por computadora** (detección de color, seguimiento de líneas, gestos, poses).
-- **Iterar rápidamente** sobre controladores PID y lógicas de autonomía sin costos de hardware ni tiempos de espera[reference:4].
+- **Iterar rápidamente** sobre controladores PID y lógicas de autonomía sin costos de hardware ni tiempos de espera.
 - **Prepararse para el hardware real**: una vez que el código funciona en el simulador, se puede adaptar a un dron físico.
 
 En el contexto de este repositorio, Pysimverse es el **entorno de práctica principal** antes de construir el dron físico.
@@ -32,12 +32,12 @@ En el contexto de este repositorio, Pysimverse es el **entorno de práctica prin
 ## Características principales
 
 - **Basado en Python**: se controla mediante scripts que usan la librería `pysimverse`.
-- **Comandos tipo SDK**: métodos como `Drone().connect()`, `take_off()`, `send_rc_control()`, entre otros[reference:5].
+- **Comandos tipo SDK**: métodos como `Drone().connect()`, `take_off()`, `send_rc_control()`, entre otros.
 - **Escenarios virtuales**: incluye entornos como un garaje para practicar navegación precisa.
 - **Integración con visión por computadora**: soporta OpenCV, MediaPipe y cvzone para detección de manos, poses, líneas y colores.
 - **Modo de control continuo**: mediante `send_rc_control` se pueden enviar comandos de roll, pitch, throttle y yaw de forma repetida.
 - **Transmisión de video**: permite obtener el feed de la cámara del dron simulado.
-- **Misiones guiadas**: el simulador incluye cinco misiones prácticas que cubren desde navegación básica hasta seguimiento autónomo de líneas[reference:6][reference:7].
+- **Misiones guiadas**: el simulador incluye cinco misiones prácticas que cubren desde navegación básica hasta seguimiento autónomo de líneas.
 
 ---
 
@@ -53,7 +53,7 @@ Pysimverse incluye cinco misiones diseñadas para aprender progresivamente:
 | 4 | Body Following Game | Seguimiento de pose corporal y detección de saltos |
 | 5 | Line Following | Navegación autónoma con controlador PID |
 
-Estas misiones se corresponden con las carpetas de `misiones/` en este repositorio[reference:8].
+Estas misiones se corresponden con las carpetas de `misiones/` en este repositorio.
 
 ---
 
@@ -99,24 +99,6 @@ Enlaces útiles:
 - Tutorial de freeCodeCamp (Learn Drone Programming with Python): https://www.youtube.com/watch?v=k-yDYgc8AmU
 - Canal de Murtaza's Workshop: https://www.youtube.com/@murtazasworkshop
 - Repositorio esp-fc (referencia para ESP32 + Betaflight): https://github.com/rtlopez/esp-fc
-
----
-
-## Preparación del entorno Python
-
-Se recomienda usar un entorno virtual y Python compatible con las dependencias:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-
-Para ejecutar un script, activa el entorno y lánzalo desde la raíz del repositorio:
-
-python .\templates\first_flight.py
-
-```
 
 Los ejemplos de Pysimverse requieren que el simulador esté disponible y conectado. Los scripts de MediaPipe requieren cámara y modelos .task en models/. Los de control físico requieren también la ESP32, el puerto serial correcto (por defecto COM3) y el firmware cargado.
 
