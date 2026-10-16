@@ -1,17 +1,7 @@
 # Pysimverse:
 
-> Página de la wiki dedicada a **Pysimverse**, el simulador que se usa en este proyecto para practicar control de drones, visión por computadora y misiones autónomas antes de pasar al hardware físico.
+> Página de la wiki dedicada a **Pysimverse**, el simulador que se usa en este proyecto para practicar control de drones basico, visión por computadora y misiones autónomas antes de pasar al hardware físico.
 
-## Índice
-
-- [¿Qué es Pysimverse?](#qué-es-pysimverse)
-- [¿Para qué sirve?](#para-qué-sirve)
-- [Características principales](#características-principales)
-- [Misiones disponibles en el simulador](#misiones-disponibles-en-el-simulador)
-- [¿Cómo se usa en este repositorio?](#cómo-se-usa-en-este-repositorio)
-- [Flujo de control: ESP32 → Pysimverse](#flujo-de-control-esp32--pysimverse)
-- [Enlaces útiles](#enlaces-útiles)
-- [Preparación del entorno Python](#preparación-del-entorno-python)
 
 ---
 
