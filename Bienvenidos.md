@@ -21,7 +21,7 @@ Este repositorio explora el camino desde la simulación hasta el hardware real:
 
 - **Simulación:** misiones de vuelo, control por teclado, gestos, poses y seguimiento de líneas con Pysimverse.
 - **Visión por computadora:** detección de color, manos y cuerpos con OpenCV, MediaPipe y cvzone.
-- **Hardware:** mando físico construido con ESP32-S3, joysticks, interruptores y pantalla OLED.
+- **Hardware:** mando físico construido con ESP32, joysticks, interruptores y pantalla OLED.
 - **Futuro:** construcción de un dron físico de bajo coste que pueda probarse con el mismo mando.
 
 > **Nota importante:** este proyecto es educativo y experimental. No implementa un firmware completo de vuelo ni control de motores de un dron real; el simulador es el entorno principal de práctica.
