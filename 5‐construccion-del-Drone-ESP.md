@@ -1,4 +1,15 @@
-Primero antes de empesar necesitamos descargar el controlador para que se reconozca correctamente la esp32 que usaremos para esto existen 2 controladores que nos sirven, uno de ellos es el cp2102 y el otro es ch340, te dejo un tutorial de youtobe que podria ayudarte con esto:
+Configuración e Instalación del Firmware en ESP32 con Betaflight Configurator
+
+1. Requisitos Previos e Instalación de Controladores (Drivers)
+
+Antes de comenzar, es necesario descargar e instalar el controlador (driver) adecuado para que tu sistema operativo reconozca correctamente la placa ESP32. Existen dos chips principales de conversión USB a serie utilizados en estas placas:
+
+CP2102
+
+CH340
+
+💡 Video tutorial de apoyo: Si necesitas ayuda para instalar los controladores, puedes consultar este video: Tutorial de instalación 
+
 https://www.youtube.com/watch?v=Hcj1CokUa68 
 usaremos la guia paso a paso de https://github.com/rtlopez/esp-fc por lo cuál tendremos que iniciar con la eleccion del fimware  esp-fc para la esp32 indicada, para ello se buscará en los realeses del sitio web o desde el siguiente link:
 https://github.com/rtlopez/esp-fc/releases
