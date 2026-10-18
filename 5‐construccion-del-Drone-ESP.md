@@ -1,154 +1,141 @@
-Configuración e Instalación del Firmware en ESP32 con Betaflight Configurator
+# Configuración e instalación del firmware en ESP32 con Betaflight Configurator
 
-1. Requisitos Previos e Instalación de Controladores (Drivers)
+En esta guía aprenderemos a instalar el firmware `esp-fc` en una ESP32, configurar Betaflight Configurator, conectar el sensor IMU (MPU6500) y configurar los pines mediante la terminal CLI.
 
-Antes de comenzar, es necesario descargar e instalar el controlador (driver) adecuado para que tu sistema operativo reconozca correctamente la placa ESP32. Existen dos chips principales de conversión USB a serie utilizados en estas placas:
+---
 
-CP2102
+## 1. Instalación de controladores
 
-CH340
+Antes de comenzar, instala los controladores necesarios para que el computador reconozca la ESP32. Los más comunes son:
 
-Video tutorial de apoyo: Si necesitas ayuda para instalar los controladores, puedes consultar este video: Tutorial de instalación:
-https://www.youtube.com/watch?v=Hcj1CokUa68 
+- **CP2102**
+- **CH340**
 
-2. Elección y Carga del Firmware esp-fc en la ESP32
+Puedes consultar el siguiente video para realizar la instalación:
 
-Para este procedimiento nos guiaremos por la documentación oficial de [rtlopez/esp-fc](https://github.com/rtlopez/esp-fc).
+[Tutorial de instalación de drivers](https://www.youtube.com/watch?v=Hcj1CokUa68)
 
-Descarga del Firmware:
+---
 
-Ingresa a la sección de publicaciones (Releases) del proyecto: [esp-fc Releases](https://github.com/rtlopez/esp-fc/releases).
+## 2. Instalación del firmware `esp-fc`
 
-En la sección Assets, selecciona y descarga el archivo .zip correspondiente a tu versión de ESP32 (por ejemplo, para la ESP32 estándar o ESP32-S3).
+Para este procedimiento utilizaremos el firmware del proyecto [rtlopez/esp-fc](https://github.com/rtlopez/esp-fc).
 
-Descomprime el archivo .zip en la ruta de tu preferencia para obtener el archivo binario (.bin).
+### Descarga del firmware
 
-Carga del Firmware con Espressif Web ESPTool:
+1. Accede a [esp-fc Releases](https://github.com/rtlopez/esp-fc/releases).
+2. En **Assets**, descarga el archivo `.zip` correspondiente a tu modelo de ESP32.
+3. Descomprime el archivo para obtener el firmware `.bin`.
 
-Ve a la herramienta web oficial: [Espressif Web ESPTool](https://espressif.github.io/esptool-js/).
+### Carga del firmware
 
-Haz clic en el botón Seleccionar / Connect y elige el puerto COM asignado a tu ESP32.
+1. Ingresa a [Espressif Web ESPTool](https://espressif.github.io/esptool-js/).
+2. Conecta la ESP32 y selecciona el puerto COM correspondiente.
+3. Selecciona el archivo `.bin` descargado.
+4. Configura la dirección de memoria indicada para el firmware.
+5. Haz clic en **Program** y espera a que finalice la instalación.
 
-Selecciona el archivo .bin previamente descomprimido.
+> **Nota:** verifica la dirección de memoria y la velocidad de transmisión recomendadas para tu placa y versión del firmware. No todos los archivos `.bin` utilizan necesariamente la dirección `0x00`.
 
-Asegúrate de definir la dirección de memoria en 0x00.
+Al terminar, cierra la herramienta para liberar el puerto COM.
 
-Haz clic en Program y espera a que finalice la transferencia del programa.
+---
 
-Nota: En diferentes modelos de ESP32, verifica la velocidad en baudios (baudrate) recomendada para evitar fallos durante la programación.
+## 3. Configuración de Betaflight Configurator
 
-Cierre de la herramienta:
+Descarga Betaflight Configurator desde su [repositorio oficial](https://github.com/betaflight/betaflight-configurator/releases).
 
-Una vez finalizado el proceso, cierra la pestaña de Espressif Web ESPTool para liberar el puerto COM.
+En este tutorial se utilizó la versión 10.0.0 para Windows de 64 bits.
 
-3. Instalación y Configuración de Betaflight Configurator
+Para evitar los reinicios inesperados observados durante las pruebas, abre el programa, accede a **Options** mediante el icono de engranaje y desactiva la opción **Autocompletar CLI Avanzado**.
 
-Descarga la versión 10.0.0 de Betaflight Configurator desde la sección de Releases del instalador (para este tutorial se utilizó la versión de Windows de 64 bits).
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cfd50e2c-4648-4cc4-a56a-7aedde33ea05" alt="Opciones de Betaflight Configurator" width="700">
+</p>
 
-Configuración importante para evitar reinicios:
+---
 
-- Abre Betaflight Configurator.
+## 4. Conexión del IMU (MPU6500)
 
-- Ve a la sección de Opciones (icono de engranaje).
+Para consultar los demás componentes del proyecto, visita la sección [Componentes de un dron](https://github.com/farid3312/Pysimverse-DroneESP/wiki/2%E2%80%90-Componentes-de-un-Dron).
 
-- Desactiva la opción Autocompletar CLI Avanzado. Esto es fundamental para evitar reinicios inesperados en la ESP32.
-como se ve en la siguiente imagen: 
+Conecta el MPU6500 a la ESP32-S3 de la siguiente manera:
 
-<img width="1917" height="998" alt="image" src="https://github.com/user-attachments/assets/cfd50e2c-4648-4cc4-a56a-7aedde33ea05" />
+| MPU6500 | ESP32-S3 |
+|---|---|
+| VCC | 3.3 V |
+| GND | GND |
+| SDA | GPIO 8 |
+| SCL | GPIO 9 |
 
+Comprueba que las conexiones coincidan con la configuración del firmware y que el módulo sea compatible con una alimentación de 3.3 V.
 
-4. Conexión de Componentes (IMU / MPU6500)
+### Conexión con Betaflight
 
-Para consultar la lista completa de componentes, revisa la sección: [2- Componentes de un Dron](https://github.com/farid3312/Pysimverse-DroneESP/wiki/2%E2%80%90-Componentes-de-un-Dron) de esta wiki.
+1. Conecta la ESP32 al computador mediante un cable USB de datos.
+2. Abre Betaflight Configurator.
+3. Selecciona el puerto COM y la velocidad de transmisión correspondiente.
+4. Haz clic en **Connect**.
 
-Esquema de Conexión del IMU:
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/8ff05cf2-b48b-4119-9b73-7b43cde3903b" alt="Selección del puerto COM" width="700">
+</p>
 
-VCC ➡️ 3.3V
+---
 
-GND ➡️ GND
+## 5. Verificación y calibración del IMU
 
-SDA ➡️ Pin 8
+Una vez conectado, accede a la pestaña **Setup** y realiza la calibración del IMU sobre una superficie estable y horizontal.
 
-SCL ➡️ Pin 9
+Comprueba que el acelerómetro y el giroscopio sean reconocidos por el firmware.
 
-Pasos para conectar a Betaflight Configurator:
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3f741f95-d3a1-4bcb-b77c-702f09d24eb9" alt="Indicadores del acelerómetro y giroscopio" width="400">
+</p>
 
-Conecta la ESP32 a tu PC mediante el cable USB.
+El MPU6500 incorpora un acelerómetro y un giroscopio, pero no un magnetómetro. Por tanto, es normal que este último no aparezca activo.
 
-Abre Betaflight Configurator.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d5307aa0-1b0c-4db9-bfa0-8b4cbf3efec8" alt="Interfaz de configuración del IMU" width="700">
+</p>
 
-Selecciona el Puerto COM y la velocidad de transmisión (baudrate).
+---
 
-Haz clic en el botón Conectar.
+## 6. Configuración de pines mediante la CLI
 
-<img width="1917" height="172" alt="image" src="https://github.com/user-attachments/assets/8ff05cf2-b48b-4119-9b73-7b43cde3903b" />
+Si los sensores no aparecen correctamente o necesitas modificar las conexiones, accede a la terminal **CLI** desde el menú lateral de Betaflight Configurator.
 
-5. Verificación y Calibración del IMU
+### Comandos disponibles
 
-Una vez dentro de Betaflight Configurator, entra a la pestaña de Ajustes (Setup):
-
-Omite las advertencias de conexiones faltantes por el momento.
-
-Procede a calibrar el IMU.
-
-En la barra superior central, verifica que los indicadores de Giroscopio y Acelerómetro estén iluminados en color amarillo. Esto confirma que la placa está reconociendo el sensor MPU:
-
-<img width="332" height="83" alt="image" src="https://github.com/user-attachments/assets/3f741f95-d3a1-4bcb-b77c-702f09d24eb9" />
-
-ℹ️ Nota: Dado que estamos utilizando el módulo MPU6500, únicamente cuenta con acelerómetro y giroscopio, por lo que solo estos dos sensores aparecerán activos en amarillo.
-<img width="1917" height="1018" alt="image" src="https://github.com/user-attachments/assets/d5307aa0-1b0c-4db9-bfa0-8b4cbf3efec8" /> 
-
-6. Configuración de Pines mediante la Terminal CLI
-
-Si no aparecen los sensores o deseas personalizar los pines de conexión, dirígete al menú lateral izquierdo y selecciona la opción CLI:
-
-Comandos disponibles en la CLI:
-
-En esta consola puedes ejecutar los siguientes comandos:
-'''
-
+```text
 help
-
 dump
-
 get param
-
 set param value
-
 cal [gyro]
-
 defaults
-
 save
-
 reboot
-
 scaler
-
 mixer
-
 stats
-
 status
-
 devinfo
-
 version
-
 logs
+```
 
-'''
-<img width="253" height="492" alt="image" src="https://github.com/user-attachments/assets/76ac1848-b859-401a-9b0f-98cfbf4ca842" />
+Puedes consultar los comandos compatibles con tu versión del firmware ejecutando help.
 
-Consulta de asignación de pines:
+7- Consultar los pines asignados
 
-Para ver los pines actualmente asignados, escribe en la terminal:
+Ejecuta el siguiente comando:
 
+```text
 get pin
-
-
-Obtendrás un resultado similar al siguiente:
-
+```
+Ejemplo de configuración para una ESP32-S3:
+```text
 set pin_input_rx 6
 set pin_output_0 39
 set pin_output_1 40
@@ -172,35 +159,24 @@ set pin_spi_cs_0 8
 set pin_spi_cs_1 7
 set pin_spi_cs_2 -1
 set pin_buzzer_invert 0
+```
+Importante: verifica que estos valores correspondan a tu placa y versión del firmware antes de aplicarlos.
 
-
-¿Cómo reasignar un pin?
-
-Para reasignar un pin, solo debes escribir el comando set correspondiente al pin que deseas cambiar y asignarle el nuevo número.
-
-Ejemplo de cambio de pin para SDA (I2C):
-
-Actualmente el pin SDA está asignado al GPIO 8:
-
-set pin_i2c_sda 8
-
-
-Si deseas cambiar el pin SDA al GPIO 4, ingresa:
-
+Reasignar un pin
+Por ejemplo, para cambiar la señal SDA del GPIO 8 al GPIO 4, ejecuta:
+```text
 set pin_i2c_sda 4
-
-
-Guarda los cambios con el comando:
-
+```
+Guarda los cambios con:
+```text
 save
+```
 
+Pulsa Enter y espera a que la placa guarde la configuración y se reinicie, si corresponde.
 
-Presiona Enter para guardar y reiniciar automáticamente la ESP32.
-
-Asignación Rápida de Pines para ESP32-S3
-
-Si estás utilizando la placa ESP32-S3, puedes copiar y pegar el siguiente bloque completo de código en la consola CLI para configurar todos los pines de forma rápida:
-
+8. Configuración rápida para ESP32-S3
+Si has comprobado que esta asignación corresponde a tu placa y firmware, puedes copiar el siguiente bloque completo y pegarlo en la terminal CLI:
+```text
 set pin_input_rx 6
 set pin_output_0 39
 set pin_output_1 40
@@ -224,7 +200,17 @@ set pin_spi_cs_0 8
 set pin_spi_cs_1 7
 set pin_spi_cs_2 -1
 set pin_buzzer_invert 0
-
 save
+```
+Comprueba que todos los comandos sean aceptados y que la configuración se guarde correctamente antes de continuar.
 
-⚠️ Recuerda: Asegúrate de incluir la instrucción save al final y presionar Enter para que los cambios se guarden e inicien correctamente. Después de este paso, procede a realizar el mismo proceso de prueba individual con el resto de componentes.
+8. Comprobación final
+Antes de continuar con las pruebas del dron, verifica los siguientes puntos:
+- [ ] Los controladores USB a serie están instalados.
+- [ ] El firmware esp-fc se ha instalado correctamente.
+- [ ] Betaflight Configurator reconoce la ESP32.
+- [ ] El acelerómetro y el giroscopio son reconocidos.
+- [ ] La calibración del IMU se ha completado.
+- [ ] Los pines I2C coinciden con las conexiones del MPU6500.
+- [ ] Los cambios realizados en la CLI se han guardado.
+Una vez completadas estas comprobaciones, puedes continuar con las pruebas individuales de los demás componentes del dron.
