@@ -10,8 +10,11 @@ La idea central es simple: **practicar primero en el simulador y construir despu
 
 | Sección | Descripción |
 | --- | --- |
-| [[Componentes de un Dron]] | Componentes principales, materiales, consideraciones previas y enlaces útiles. |
-| [[Pysimverse: Simulador de drones con Python]] | Qué es Pysimverse, para qué sirve y cómo se integra con este repositorio. |
+| [[1‐ Componentes de un Dron]] | Componentes principales, materiales, consideraciones previas y enlaces útiles. |
+| [[2‐ Pysimverse: Simulador de drones con Python] | Qué es Pysimverse, para qué sirve y cómo se integra con este repositorio. |
+| [[3‐ Control ESP32 ‐ Pysimverse] | Montaje y fimware de un control fisico para interactuar con Pysimverse
+| [[4‐construccion del Drone ESP] | Guia paso a paso para instalar el Fimware, configurar y montar el dron
+| [[5 ‐ Impresion 3D de dron] | Guia paso a paso para lograr impresion del Chasis, Hélices y otras partes de  nuestro dron esp32
 
 ---
 
@@ -22,7 +25,7 @@ Este repositorio explora el camino desde la simulación hasta el hardware real:
 - **Simulación:** misiones de vuelo, control por teclado, gestos, poses y seguimiento de líneas con Pysimverse.
 - **Visión por computadora:** detección de color, manos y cuerpos con OpenCV, MediaPipe y cvzone.
 - **Hardware:** mando físico construido con ESP32, joysticks, interruptores y pantalla OLED.
-- **Futuro:** construcción de un dron físico de bajo coste que pueda probarse con el mismo mando.
+- **Construcción:** construcción de un dron físico de bajo coste que pueda probarse con el mismo mando.
 
 > **Nota importante:** este proyecto es educativo y experimental. No implementa un firmware completo de vuelo ni control de motores de un dron real; el simulador es el entorno principal de práctica.
 
@@ -42,4 +45,4 @@ Este repositorio explora el camino desde la simulación hasta el hardware real:
 1. Revisa la sección de **Componentes de un dron** para conocer los componentes.
 2. Lee la página de **Pysimverse** para entender el simulador y cómo se usa en este repositorio.
 3. Explora las misiones en `templates/` y `misiones/` del repositorio.
-4. Sigue el progreso del proyecto en la sección de **Video de demostración** del README principal.
+4. Luego continua en orden las paginas de la wiki.
