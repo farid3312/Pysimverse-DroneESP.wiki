@@ -93,41 +93,61 @@ Procede a calibrar el IMU.
 
 En la barra superior central, verifica que los indicadores de Giroscopio y Acelerómetro estén iluminados en color amarillo. Esto confirma que la placa está reconociendo el sensor MPU:
 
-ℹ️ Nota: Dado que estamos utilizando el módulo MPU6500, únicamente cuenta con acelerómetro y giroscopio, por lo que solo estos dos sensores aparecerán activos en amarillo.
-
-<img width="1917" height="1018" alt="image" src="https://github.com/user-attachments/assets/d5307aa0-1b0c-4db9-bfa0-8b4cbf3efec8" />
-
-donde podremos calibrar el Imu, nos saltara un anuncio con varios avisos, lo omitiremos por ahora, pues nos advierte sobre conexiones que faltan ajustar, una vez estemos en esta parte miraremos si nos aparce en  color amarillo y en la parte superior central giroscopio, acelerometro ... estará leyendo nuestro MPU, como se ve en la iamgen: 
-
 <img width="332" height="83" alt="image" src="https://github.com/user-attachments/assets/3f741f95-d3a1-4bcb-b77c-702f09d24eb9" />
 
-cabe aclarar que estamos usando el MPU6500 y este solo trae Acelerometro y giroscopio, por ello solo nos muestra estos 2 en color amarillo, si no aparece podemos entrar en el lado izquierdo donde tenemos las configuraciones y seleccionaremos CLI, como se ve en la siguiente imagen:
+ℹ️ Nota: Dado que estamos utilizando el módulo MPU6500, únicamente cuenta con acelerómetro y giroscopio, por lo que solo estos dos sensores aparecerán activos en amarillo.
+<img width="1917" height="1018" alt="image" src="https://github.com/user-attachments/assets/d5307aa0-1b0c-4db9-bfa0-8b4cbf3efec8" /> 
 
+6. Configuración de Pines mediante la Terminal CLI
+
+Si no aparecen los sensores o deseas personalizar los pines de conexión, dirígete al menú lateral izquierdo y selecciona la opción CLI:
+
+Comandos disponibles en la CLI:
+
+En esta consola puedes ejecutar los siguientes comandos:
+'''
+
+help
+
+dump
+
+get param
+
+set param value
+
+cal [gyro]
+
+defaults
+
+save
+
+reboot
+
+scaler
+
+mixer
+
+stats
+
+status
+
+devinfo
+
+version
+
+logs
+
+'''
 <img width="253" height="492" alt="image" src="https://github.com/user-attachments/assets/76ac1848-b859-401a-9b0f-98cfbf4ca842" />
 
-una vez dentro del CLI, podremos usar diferentes comandos como los son: 
+Consulta de asignación de pines:
 
- help
- dump
- get param
- set param value ...
- cal [gyro]
- defaults
- save
- reboot
- scaler
- mixer
- stats
- status
- devinfo
- version
- logs
+Para ver los pines actualmente asignados, escribe en la terminal:
 
-Para asignar los pines tendremos que escribir get pin y obtendremos una lista de los pines que estamos usando como ejemplo:
-escribimos get pin en la terminal: 
-# get pin 
+get pin
 
-obtenemos los siguientes datos:
+
+Obtendrás un resultado similar al siguiente:
 
 set pin_input_rx 6
 set pin_output_0 39
@@ -153,16 +173,33 @@ set pin_spi_cs_1 7
 set pin_spi_cs_2 -1
 set pin_buzzer_invert 0
 
-para asignar pin necesesitamos escribir el  nombre del pin y solamente cambiarle el numero que tiene al frente, como ejemplo:
-tomo el pin_i2c_sda que tiene el pin asignado pin 8.
+
+¿Cómo reasignar un pin?
+
+Para reasignar un pin, solo debes escribir el comando set correspondiente al pin que deseas cambiar y asignarle el nuevo número.
+
+Ejemplo de cambio de pin para SDA (I2C):
+
+Actualmente el pin SDA está asignado al GPIO 8:
+
 set pin_i2c_sda 8
-ahora quiero emplear el pin 4 por lo cuál solo escribire el mismo comando pero al final con el numero 4
+
+
+Si deseas cambiar el pin SDA al GPIO 4, ingresa:
+
 set pin_i2c_sda 4
-luego empleo el comando save para guardar cambios
-save
-por ultimo enter y procedemos a reiniciar la esp32 para efectuar los cambios.
 
-para esta ocasion, necesitamos de manera rapida colocarle todos los pines por lo cual si estas usando la esp32 s3 puedes usar la siguiente asignacion de pines:
+
+Guarda los cambios con el comando:
+
+save
+
+
+Presiona Enter para guardar y reiniciar automáticamente la ESP32.
+
+Asignación Rápida de Pines para ESP32-S3
+
+Si estás utilizando la placa ESP32-S3, puedes copiar y pegar el siguiente bloque completo de código en la consola CLI para configurar todos los pines de forma rápida:
 
 set pin_input_rx 6
 set pin_output_0 39
@@ -190,6 +227,4 @@ set pin_buzzer_invert 0
 
 save
 
-recuerda escribir el save y reiniciar:
-
-luego de ello haremos lo mismo para los otros conectaremos e iremos probando uno por uno.
+⚠️ Recuerda: Asegúrate de incluir la instrucción save al final y presionar Enter para que los cambios se guarden e inicien correctamente. Después de este paso, procede a realizar el mismo proceso de prueba individual con el resto de componentes.
