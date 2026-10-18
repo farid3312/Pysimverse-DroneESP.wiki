@@ -8,9 +8,39 @@ CP2102
 
 CH340
 
-💡 Video tutorial de apoyo: Si necesitas ayuda para instalar los controladores, puedes consultar este video: Tutorial de instalación 
-
+Video tutorial de apoyo: Si necesitas ayuda para instalar los controladores, puedes consultar este video: Tutorial de instalación:
 https://www.youtube.com/watch?v=Hcj1CokUa68 
+
+2. Elección y Carga del Firmware esp-fc en la ESP32
+
+Para este procedimiento nos guiaremos por la documentación oficial de [rtlopez/esp-fc](https://github.com/rtlopez/esp-fc).
+
+Descarga del Firmware:
+
+Ingresa a la sección de publicaciones (Releases) del proyecto: [esp-fc Releases](https://github.com/rtlopez/esp-fc/releases).
+
+En la sección Assets, selecciona y descarga el archivo .zip correspondiente a tu versión de ESP32 (por ejemplo, para la ESP32 estándar o ESP32-S3).
+
+Descomprime el archivo .zip en la ruta de tu preferencia para obtener el archivo binario (.bin).
+
+Carga del Firmware con Espressif Web ESPTool:
+
+Ve a la herramienta web oficial: [Espressif Web ESPTool](https://espressif.github.io/esptool-js/).
+
+Haz clic en el botón Seleccionar / Connect y elige el puerto COM asignado a tu ESP32.
+
+Selecciona el archivo .bin previamente descomprimido.
+
+Asegúrate de definir la dirección de memoria en 0x00.
+
+Haz clic en Program y espera a que finalice la transferencia del programa.
+
+Nota: En diferentes modelos de ESP32, verifica la velocidad en baudios (baudrate) recomendada para evitar fallos durante la programación.
+
+Cierre de la herramienta:
+
+Una vez finalizado el proceso, cierra la pestaña de Espressif Web ESPTool para liberar el puerto COM.
+
 usaremos la guia paso a paso de https://github.com/rtlopez/esp-fc por lo cuál tendremos que iniciar con la eleccion del fimware  esp-fc para la esp32 indicada, para ello se buscará en los realeses del sitio web o desde el siguiente link:
 https://github.com/rtlopez/esp-fc/releases
 En la parte de Assets puedes seleccionar la version correcta de la esp32, para nuestro caso se ha seleccionado la esp32, por la cuál se descarga el archivo .zip, se descomprime en la ruta de su eleccion, luego de esto se procede a entrar a la pagina de espressif para poder cargarle el archivo .bin, en el siguiente link: https://espressif.github.io/esptool-js/ una vez dentro como se ve en la imagen se debe dar click en el botón seleccionar, eliges el puerto correcto que tenga tu esp32, luego de ello seleccionas el archivo .bin que ya se habia descomprido y la dirección debe ser 0x00 al igual que es el nombre del archivo.bin, luego le das clic en program y esperas a que se cargue el programa, en versiones diferentes de esp32 debes fijarte en la version correcta del baurate, investiga cual es la velocidad de baudios correcta para tu microcontrolador, para evitar problemas. 
