@@ -11,10 +11,10 @@ La idea central es simple: **practicar primero en el simulador y construir despu
 | Sección | Descripción |
 | --- | --- |
 | [[1‐ Componentes de un Dron]] | Componentes principales, materiales, consideraciones previas y enlaces útiles. |
-| [[2‐ Pysimverse: Simulador de drones con Python] | Qué es Pysimverse, para qué sirve y cómo se integra con este repositorio. |
-| [[3‐ Control ESP32 ‐ Pysimverse] | Montaje y fimware de un control fisico para interactuar con Pysimverse
-| [[4‐construccion del Drone ESP] | Guia paso a paso para instalar el Fimware, configurar y montar el dron
-| [[5 ‐ Impresion 3D de dron] | Guia paso a paso para lograr impresion del Chasis, Hélices y otras partes de  nuestro dron esp32
+| [[2‐ Pysimverse: Simulador de drones con Python]] | Qué es Pysimverse, para qué sirve y cómo se integra con este repositorio. |
+| [[3‐ Control ESP32 ‐ Pysimverse]] | Montaje y fimware de un control fisico para interactuar con Pysimverse
+| [[4‐construccion del Drone ESP]] | Guia paso a paso para instalar el Fimware, configurar y montar el dron
+| [[5 ‐ Impresion 3D de dron]] | Guia paso a paso para lograr impresion del Chasis, Hélices y otras partes de  nuestro dron esp32
 
 ---
 
