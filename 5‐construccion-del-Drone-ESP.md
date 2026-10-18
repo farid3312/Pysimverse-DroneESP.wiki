@@ -41,20 +41,60 @@ Cierre de la herramienta:
 
 Una vez finalizado el proceso, cierra la pestaña de Espressif Web ESPTool para liberar el puerto COM.
 
-usaremos la guia paso a paso de https://github.com/rtlopez/esp-fc por lo cuál tendremos que iniciar con la eleccion del fimware  esp-fc para la esp32 indicada, para ello se buscará en los realeses del sitio web o desde el siguiente link:
-https://github.com/rtlopez/esp-fc/releases
-En la parte de Assets puedes seleccionar la version correcta de la esp32, para nuestro caso se ha seleccionado la esp32, por la cuál se descarga el archivo .zip, se descomprime en la ruta de su eleccion, luego de esto se procede a entrar a la pagina de espressif para poder cargarle el archivo .bin, en el siguiente link: https://espressif.github.io/esptool-js/ una vez dentro como se ve en la imagen se debe dar click en el botón seleccionar, eliges el puerto correcto que tenga tu esp32, luego de ello seleccionas el archivo .bin que ya se habia descomprido y la dirección debe ser 0x00 al igual que es el nombre del archivo.bin, luego le das clic en program y esperas a que se cargue el programa, en versiones diferentes de esp32 debes fijarte en la version correcta del baurate, investiga cual es la velocidad de baudios correcta para tu microcontrolador, para evitar problemas. 
+3. Instalación y Configuración de Betaflight Configurator
 
-luego de ello cerraremos la pestaña de espressif para evitar problemas de puertos, siguiente procederemos a instalar la version 10.0.0 de betaflight: en la parte de Assets descargas la version correcta que uses, en mi caso fue la de windows 64, una vez se instale Betaflight Configurator, importante desactivar la ayuda del CLi, para ello clickearemos la opción de opciones y desmarcaremos la opcion de autocompletar CLI Avanzado, para evitar reincios inecesarios de nuestra esp32.
+Descarga la versión 10.0.0 de Betaflight Configurator desde la sección de Releases del instalador (para este tutorial se utilizó la versión de Windows de 64 bits).
+
+Configuración importante para evitar reinicios:
+
+- Abre Betaflight Configurator.
+
+- Ve a la sección de Opciones (icono de engranaje).
+
+- Desactiva la opción Autocompletar CLI Avanzado. Esto es fundamental para evitar reinicios inesperados en la ESP32.
+como se ve en la siguiente imagen: 
 
 <img width="1917" height="998" alt="image" src="https://github.com/user-attachments/assets/cfd50e2c-4648-4cc4-a56a-7aedde33ea05" />
 
-una vez tengamos esto, procederemos a tomar los diferentes componentes mencionados en la parte pagina https://github.com/farid3312/Pysimverse-DroneESP/wiki/2%E2%80%90-Componentes-de-un-Dron de esta wiki, iniciaremos con el IMu, conectaremos el imu de la siguiente manera:
-VCC en 3.3v, GND con GND , SDA pin 8 con SCL con pin 9, luego de ello conectaremos la esp32 al  pc e iniciaremos Betaflight configurator, una vez dentro seleccionaremos el puerto y la velocidad de conexion o los baudios a conectar y le daremos click en conectar como se ve en la imagen a continuacion :
+
+4. Conexión de Componentes (IMU / MPU6500)
+
+Para consultar la lista completa de componentes, revisa la sección: [2- Componentes de un Dron](https://github.com/farid3312/Pysimverse-DroneESP/wiki/2%E2%80%90-Componentes-de-un-Dron) de esta wiki.
+
+Esquema de Conexión del IMU:
+
+VCC ➡️ 3.3V
+
+GND ➡️ GND
+
+SDA ➡️ Pin 8
+
+SCL ➡️ Pin 9
+
+Pasos para conectar a Betaflight Configurator:
+
+Conecta la ESP32 a tu PC mediante el cable USB.
+
+Abre Betaflight Configurator.
+
+Selecciona el Puerto COM y la velocidad de transmisión (baudrate).
+
+Haz clic en el botón Conectar.
 
 <img width="1917" height="172" alt="image" src="https://github.com/user-attachments/assets/8ff05cf2-b48b-4119-9b73-7b43cde3903b" />
 
-una vez estemos dentro de betaflight configurator entraremos en la pagina de ajustes como se ve en la sigueinte imagen :
+5. Verificación y Calibración del IMU
+
+Una vez dentro de Betaflight Configurator, entra a la pestaña de Ajustes (Setup):
+
+Omite las advertencias de conexiones faltantes por el momento.
+
+Procede a calibrar el IMU.
+
+En la barra superior central, verifica que los indicadores de Giroscopio y Acelerómetro estén iluminados en color amarillo. Esto confirma que la placa está reconociendo el sensor MPU:
+
+ℹ️ Nota: Dado que estamos utilizando el módulo MPU6500, únicamente cuenta con acelerómetro y giroscopio, por lo que solo estos dos sensores aparecerán activos en amarillo.
+
 <img width="1917" height="1018" alt="image" src="https://github.com/user-attachments/assets/d5307aa0-1b0c-4db9-bfa0-8b4cbf3efec8" />
 
 donde podremos calibrar el Imu, nos saltara un anuncio con varios avisos, lo omitiremos por ahora, pues nos advierte sobre conexiones que faltan ajustar, una vez estemos en esta parte miraremos si nos aparce en  color amarillo y en la parte superior central giroscopio, acelerometro ... estará leyendo nuestro MPU, como se ve en la iamgen: 
