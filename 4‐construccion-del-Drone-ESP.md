@@ -255,6 +255,30 @@ una vez completado esta parte, procedemos a conectar los conectores de los ESC a
 <img width="565" height="110" alt="image" src="https://github.com/user-attachments/assets/641b1837-e828-4e04-83e0-f4a602dc016c" />
 </p>
 
+Luego haremos lo mismo con cada uno de los motores, por el momento no nos preocuparemos si conectamos los motores con cierto orden al ESC, esto dado que debemos probarlos primero y analizar hacia que lado se mueve cada uno de estos e ir cambiando estos 3 cables hasta que giren todos los motores en el orden que queremos.
+
 <p align="center">
 <img width="1233" height="227" alt="image" src="https://github.com/user-attachments/assets/98589435-9dd3-41fb-ac16-74c2c2a29d88" />
 </p>
+
+Seguidamente tomamos los conectores hembra de los variadores y los conectaremos a sus respectivos pines, pero para ello necesitaremos revisar el manual de nuestros ESC o con un multimetro para revisar cual es vcc y cual es GND, en este caso el color negro es GND y el color naranja es la señal que conectariamos a su respectivo pin de la esp32, teniendo encuenta el orden que les dimos, en este caso revisando con get pin en consola tenemos lo siguiente:
+```text
+set pin_output_0 39
+set pin_output_1 40
+set pin_output_2 41
+set pin_output_3 42
+```
+lo que nos quiere decir que nuestro primer motor se debe conectar el cable naranja al pin 39, el segundo al pin 40, eltrecero al pin 41 y por ultimo el cuarto al pin 42, pero cual es el primero ? pues para ello necesitaremos entrar en el apartado de motores en betaflight.
+
+<p align="center">
+<img width="1890" height="617" alt="image" src="https://github.com/user-attachments/assets/3ea368d1-22b8-4f35-9eb0-ca394cad35fa" />
+</p>
+
+Como nos podemos dar cuenta en este apartado abajo del mezclador podemos seleccionar cada uno de las opciones de aeronaves a poder construir, para nuestro caso será el Quad X en donde nos fijaremos que cada una de sus termianles tiene un numero, estos numeros corresponden al numero de cada uno de nuestros motores y además de esto tiene un sentido de giro donde se tiene encuenta si es CCW o CW y una opción extra que es invertir direccion de motores que nos puede ayudar si tenemos las conexiones de los motores contrarias y ayudarnos a resolver problemas de conexión de motores.
+
+<p align="center">
+<img width="807" height="352" alt="image" src="https://github.com/user-attachments/assets/312ba5eb-32b8-4e7a-9d80-ad78eafa3a1c" />
+</p>
+
+Para poder probar que sentido de giro tiene es necesario probar los motores sin Hélice para no hacernos daño y ademas colocandole una cinta o  un papel que nos ayude a saber hacia que lado giran nuestros motores, pero antes de ello nos hace falta conectar la bateria para poder probar los motores, para ello tenemos que conectar a nuestra PDB un conector compatible con nuestra bateria, para nuestro caso será un xt60 y soldaremos las terminales + del XT60 con nuestra terminal + de nuestra PDB lo mismo con terminal - de estos 2 componentes.
+
