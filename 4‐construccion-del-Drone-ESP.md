@@ -70,6 +70,10 @@ Conecta el MPU6500 a la ESP32-S3 de la siguiente manera:
 
 Comprueba que las conexiones coincidan con la configuración del firmware y que el módulo sea compatible con una alimentación de 3.3 V.
 
+<p align="center">
+  <img width="2429" height="2650" alt="esp32Mpu" src="https://github.com/user-attachments/assets/fb1790db-c773-4cb6-b568-c6c5e00cdf2c" />
+</p>
+
 ### Conexión con Betaflight
 
 1. Conecta la ESP32 al computador mediante un cable USB de datos.
@@ -216,7 +220,7 @@ save
 ```
 Comprueba que todos los comandos sean aceptados y que la configuración se guarde correctamente antes de continuar.
 
-8. Comprobación final
+8. Comprobación 
 Antes de continuar con las pruebas del dron, verifica los siguientes puntos:
 - [ ] Los controladores USB a serie están instalados.
 - [ ] El firmware esp-fc se ha instalado correctamente.
@@ -226,3 +230,11 @@ Antes de continuar con las pruebas del dron, verifica los siguientes puntos:
 - [ ] Los pines I2C coinciden con las conexiones del MPU6500.
 - [ ] Los cambios realizados en la CLI se han guardado.
 Una vez completadas estas comprobaciones, puedes continuar con las pruebas individuales de los demás componentes del dron.
+
+9. Buzzer.
+Una vez comprobado el MPU y la calibración de este, continuamos a conectar el Buzzer, como ya comprobamos anteriormente verificamos el pin asignado a nuestro pin del buzzer en este caso sabemos que es el pin 5, por lo cuál procedemos a conectarlo a dicho pin 5 con su terminal mas larga al pin5 y con su terminal mas corta a GND.
+
+<p align="center">
+ <img width="3000" height="2758" alt="esp32mpubuzzer" src="https://github.com/user-attachments/assets/27251bab-e46c-4917-9669-ce8cf0bfd201" />
+</p>
+
