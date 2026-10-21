@@ -241,3 +241,20 @@ Una vez comprobado el MPU y la calibración de este, continuamos a conectar el B
  <img width="1200" height="800" alt="esp32mpubuzzer" src="https://github.com/user-attachments/assets/27251bab-e46c-4917-9669-ce8cf0bfd201" />
 </p>
 
+10. Conexiones ESC, PDB, Motores  a esp32
+
+Para conectar la PDB con cada uno de los ESC necesitamos emplear un soldador o cautin, pasta o flux y estaño, iniciaremos tomando las terminales gruesas de nuestro primer ESC y nos daremos cuenta que traen un color rojo y negro, en este caso siendo el color rojo la terminal positiva y la negra la terminal negativa o GND, teniendo esto en cuenta tomaremos la PDB y soldaremos una a una de sus terminales + y - que tienen a sus lados, teniendo encuenta que son los recuadros mas anchos, ya que los otros son de 5v,12v, cam, VTX y bateria siendo el central (Batt), tener en cuenta que el manual de la PDB como los ESC, para mejor visualización tenemos la siguiente imagen:
+
+<p align="center">
+ <img width="1008" height="250" alt="image" src="https://github.com/user-attachments/assets/d131dd80-05e7-4d3a-81ea-3b7765d61b00" />
+</p>
+
+una vez completado esta parte, procedemos a conectar los conectores de los ESC a los motores Brushless, nos fijaremos los motores traen 3 terminales, conectaremos estas 3 terminales a las 3 terminales de los ESC en algunos casos estas terminales suelen venir con conectores faciles de conectar, en otros casos como el nuestro debemos de soldarlos a los terminales con el cautin.
+
+<p align="center">
+<img width="565" height="110" alt="image" src="https://github.com/user-attachments/assets/641b1837-e828-4e04-83e0-f4a602dc016c" />
+</p>
+
+<p align="center">
+<img width="1233" height="227" alt="image" src="https://github.com/user-attachments/assets/98589435-9dd3-41fb-ac16-74c2c2a29d88" />
+</p>
