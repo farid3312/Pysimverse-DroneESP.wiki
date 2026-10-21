@@ -57,7 +57,7 @@ Para evitar los reinicios inesperados observados durante las pruebas, abre el pr
 
 ## 4. Conexión del IMU (MPU6500)
 
-Para consultar los demás componentes del proyecto, visita la sección [Componentes de un dron](https://github.com/farid3312/Pysimverse-DroneESP/wiki/2%E2%80%90-Componentes-de-un-Dron).
+Para consultar los demás componentes del proyecto, visita la sección [1-Componentes de un dron](https://github.com/farid3312/Pysimverse-DroneESP/wiki/2%E2%80%90-Componentes-de-un-Dron).
 
 Conecta el MPU6500 a la ESP32-S3 de la siguiente manera:
 
