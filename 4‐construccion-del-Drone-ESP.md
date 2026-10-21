@@ -71,7 +71,7 @@ Conecta el MPU6500 a la ESP32-S3 de la siguiente manera:
 Comprueba que las conexiones coincidan con la configuración del firmware y que el módulo sea compatible con una alimentación de 3.3 V.
 
 <p align="center">
-  <img width="1500" height="1000" alt="esp32Mpu" src="https://github.com/user-attachments/assets/fb1790db-c773-4cb6-b568-c6c5e00cdf2c" />
+  <img width="1200" height="800" alt="esp32Mpu" src="https://github.com/user-attachments/assets/fb1790db-c773-4cb6-b568-c6c5e00cdf2c" />
 </p>
 
 ### Conexión con Betaflight
@@ -235,6 +235,6 @@ Una vez completadas estas comprobaciones, puedes continuar con las pruebas indiv
 Una vez comprobado el MPU y la calibración de este, continuamos a conectar el Buzzer, como ya comprobamos anteriormente verificamos el pin asignado a nuestro pin del buzzer en este caso sabemos que es el pin 5, por lo cuál procedemos a conectarlo a dicho pin 5 con su terminal mas larga al pin5 y con su terminal mas corta a GND.
 
 <p align="center">
- <img width="1500" height="1000" alt="esp32mpubuzzer" src="https://github.com/user-attachments/assets/27251bab-e46c-4917-9669-ce8cf0bfd201" />
+ <img width="1200" height="800" alt="esp32mpubuzzer" src="https://github.com/user-attachments/assets/27251bab-e46c-4917-9669-ce8cf0bfd201" />
 </p>
 
