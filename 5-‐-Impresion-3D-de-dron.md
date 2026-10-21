@@ -62,6 +62,10 @@ En este proyecto se **modificó el archivo `.f3d` original** para que las hélic
 
 - [**Diseños3D/V3 Tri-Loop 3-inch.stl**](https://github.com/farid3312/Pysimverse-DroneESP/blob/main/Dise%C3%B1os3D/V3%20Tri-Loop%203-inch.stl)
 
+<p align="center">
+<img width="577" height="447" alt="image" src="https://github.com/user-attachments/assets/d34c1d83-7eaa-44b7-9ce7-9d4c1e7c37e2" />
+</p>
+
 Este STL puede descargarse y usarse en cualquier impresora FDM; en nuestro caso se imprimirá en la **Anycubic Chiron con Nylon**, siguiendo las recomendaciones de secado, temperatura y velocidad indicadas arriba.
 
 ### Estado del chasis y las piezas de TPU
