@@ -317,3 +317,38 @@ Prosiguiendo se continua moviendo el slider de entiendo los riesgos, una vez ace
 <p align="center">
 <img width="786" height="530" alt="image" src="https://github.com/user-attachments/assets/5f9e1fca-7695-4072-8394-5aa1ce6626ad" />
 </p>
+
+11. modos de vuelo. 
+
+Casi tenemos el dron a punto de hacerlo volar, pero necesitamos configurar los modos de vuelo, este apartado es importante pues segun esto nos enfocamos en lo que queremos hacer con nuestro drone, algunos de ellos son:
+• ARM (Armar): Enciende los motores del dron. Es obligatorio configurarlo en un interruptor de dos o tres posiciones para poder volar.
+• ANGLE (Modo Estabilizado): El dron se nivela automáticamente en cuanto sueltas los joysticks. Ideal para principiantes por su seguridad.
+• AIR MODE: Mantiene el control total de los ejes de giro (pitch, roll, yaw) incluso cuando dejas el acelerador al mínimo. Evita que el dron pierda estabilidad al hacer maniobras o caer sin potencia.
+• BEEPER (Zumbador): Activa un pitido fuerte en el dron para ayudarte a localizarlo si se cae entre la maleza.
+
+seleccionaremos  el modo arm dandole en añadir rango y empujaremos el slider entre 1700 y 2100, lo mismo con el modo angle, si quieres podrias usar otro modo, en la pestaña de estos modos nos aparecen AUX estos son los botones que usaremos para activar cada uno de estos modos, en mi caso el arm esta en el aux2 y el angle en el aux1, puede ser al contrario tambien, solo nos dice que boton inicia cada cosa.
+
+<p align="center">
+<img width="1887" height="232" alt="image" src="https://github.com/user-attachments/assets/aa99e9fa-e80c-4fff-92c1-d36fac9923bf" />
+</p>
+
+12. Control esp32 para dron
+
+una vez obtenido todos estos pasos procedemos a cargarle el archivo : [Control-pysimverse/Platformio/src/tx.txt](https://github.com/farid3312/Pysimverse-DroneESP/blob/main/Control-pysimverse/Platformio/src/tx.txt) recuerda que antes de cargarlo debes cambiarle el nombre del archivo, pero solo la parte de txt por cpp y cambiarle a tx_usb.cpp por tx_usb.txt siendo de esta manera que ahora usariamos tx, una vez se cargue el codigo entraremos al apartado de receptor de Betaflight en este apartado ajustaremos pocos parametros en la parte derecha tenemos el recuadro llamado Recpetor lo dejaremos con spi incorporado en la primera opcion y con 250k en el provador, tal cuál como en la imagen a continuacion:
+<p align="center">
+<img width="825" height="222" alt="image" src="https://github.com/user-attachments/assets/2c0cbdcd-4cff-4e8f-a50a-5237f3bc65e9" />
+</p>
+
+Tambien nos fijaremos que en el mapa de canales deba ir AETR1234 como en la imagen: 
+
+<p align="center">
+<img width="795" height="76" alt="image" src="https://github.com/user-attachments/assets/ff51841b-d1e2-4020-9615-868516487333" />
+</p>
+
+por ultimo encenderemos el control de dron y esperaremos a que se conecte con la esp32 del drone y el buzzer deje de sonar y probaremos mover el drone y te darás cuenta que se ve reflejado en los valores de la visata previa, prueba cada uno de los valores y confirma que todo este correcto.
+
+<p align="center">
+<img width="798" height="503" alt="image" src="https://github.com/user-attachments/assets/b141aa4b-f262-48be-94d7-3c0baa493889" />
+</p>
+
+Una vez se tenga encuenta todo, notarás que sabes que puede o no estar fallando y saber como resolverlo, no es más, una vez conseguido que todo este bien, se procedera a la fase de impresion del chasis y de las hélices de ser necesario [5 ‐ Impresion 3D de dron](https://github.com/farid3312/Pysimverse-DroneESP/wiki/5-%E2%80%90-Impresion-3D-de-dron)
