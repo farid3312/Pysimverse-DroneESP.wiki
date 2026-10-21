@@ -62,11 +62,30 @@ En este proyecto se **modificó el archivo `.f3d` original** para que las hélic
 
 - [**Diseños3D/V3 Tri-Loop 3-inch.stl**](https://github.com/farid3312/Pysimverse-DroneESP/blob/main/Dise%C3%B1os3D/V3%20Tri-Loop%203-inch.stl)
 
-<p align="center">
-<img width="577" height="447" alt="image" src="https://github.com/user-attachments/assets/d34c1d83-7eaa-44b7-9ce7-9d4c1e7c37e2" />
-</p>
-
 Este STL puede descargarse y usarse en cualquier impresora FDM; en nuestro caso se imprimirá en la **Anycubic Chiron con Nylon**, siguiendo las recomendaciones de secado, temperatura y velocidad indicadas arriba.
+
+#### Hélices CW y CCW: por qué hay que imprimir dos versiones
+
+En un dron tipo cuadricóptero, los motores no giran todos en el mismo sentido: **dos giran en sentido horario (CW, *clockwise*) y dos en sentido antihorario (CCW, *counter-clockwise*)**. Esto es necesario para compensar el par de reacción de los motores y mantener el dron estable en yaw. Como consecuencia, las hélices también deben tener **dos sentidos de paso distintos**: una hélice CW no genera empuje correctamente si se monta en un motor que gira CCW, y viceversa.
+
+El archivo `V3 Tri-Loop 3-inch.stl` corresponde a **una sola mano o sentido de giro**. Para obtener la hélice del sentido opuesto no hace falta otro archivo: se usa la función **“Mirror” o “Espejo”** del software de laminado o *slicer* (Anycubic Slicer, Cura, PrusaSlicer, etc.). Al aplicar un espejo sobre el eje **X** o **Y** —siempre en el plano horizontal, sin invertir el eje Z— se obtiene la hélice de sentido contrario.
+
+**Procedimiento recomendado:**
+
+1. Carga el STL original en el slicer y láminado tal cual. Esa será la hélice de un sentido, por ejemplo **CCW**.
+2. Duplica el modelo y aplica **Mirror/Espejo en X o en Y**. Esa será la hélice del sentido opuesto, **CW**.
+3. Revisa la vista previa: la curvatura y el paso de la pala deben verse invertidos respecto al original. No basta con girar la pieza 180° ni con voltearla boca abajo; eso no cambia la mano de la hélice.
+4. Imprime **dos hélices del sentido normal y dos del sentido espejado** para completar un cuadricóptero. Si quieres llevar repuestos, imprime pares completos: una normal y una espejada por cada repuesto.
+5. Etiqueta o marca las piezas inmediatamente después de imprimirlas. Al ser geométricamente similares, es fácil confundirlas y montarlas en el motor equivocado.
+
+**Montaje en los motores:**
+
+- Monta cada hélice en un motor cuyo **sentido de giro coincida con el de la hélice**. La hélice normal va en los motores que giran en un sentido y la espejada en los que giran en el sentido contrario.
+- Verifica la dirección de giro de cada motor desde el software de los ESCs o la controladora antes de montar las hélices. Si un motor gira al revés, invierte dos cables del motor o cambia su sentido en la configuración del ESC.
+- Si los motores o las tuercas tienen **rosca CW/CCW**, usa la tuerca correspondiente a cada lado. En montajes tipo **Mount-T** esto no suele aplicar, pero conviene comprobarlo según el motor concreto.
+- Antes del primer vuelo, haz una prueba **sin hélices** para confirmar el sentido de giro de los cuatro motores y después monta las hélices con la orientación correcta.
+
+> **Regla práctica:** si al acelerar el dron tiende a volcarse o a girar de forma violenta nada más despegar, lo primero que hay que revisar es si una hélice está montada en el motor equivocado o si se imprimió el sentido incorrecto.
 
 ### Estado del chasis y las piezas de TPU
 
@@ -78,3 +97,5 @@ El **chasis en ABS** y las **piezas defensivas en TPU** se están desarrollando 
 - **Aumenta el número de perímetros antes que el relleno**: en drones, las paredes sólidas suelen aportar más resistencia que un relleno alto. Para piezas sometidas a impacto, 3–4 perímetros con un relleno moderado (20–40 %) suele ser un buen equilibrio.
 - **Prueba siempre una pieza de calibración** antes de imprimir una hélice o un chasis completo: un cubo de 20 mm o una torre de temperatura te dirán si el material está seco, si la temperatura es la correcta y si la adhesión entre capas es buena.
 - **Registra los parámetros que funcionan**: cada bobina de filamento (incluso del mismo tipo) puede comportarse de forma ligeramente distinta. Anotar temperatura, velocidad y retracción para cada marca y color ahorra tiempo y material en el futuro.
+
+## Felicitacciones una vez montado todo, solo queda probar el dron, has llegado lejos felicitate no cualquiera llega a este punto, muchos animos y a probar el drone y a seguir imagenindo y creciendo recuerda siempre disfrutando lo que haces, como una frase de una pelicula recuerda que tu eres lo que ames no lo que te ame.
