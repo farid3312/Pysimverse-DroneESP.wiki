@@ -283,13 +283,13 @@ Como nos podemos dar cuenta en este apartado abajo del mezclador podemos selecci
 teniendo encuenta esto hasta el momento tendriamos este circuito:
 
 <p align="center">
-<img width="1700" height="1200" alt="esp32mpubuzzerpdbmotores" src="https://github.com/user-attachments/assets/caa70150-b5e2-4b05-ab45-0b047f21088b" />
+<img width="1700" height="900" alt="esp32mpubuzzerpdbmotores" src="https://github.com/user-attachments/assets/caa70150-b5e2-4b05-ab45-0b047f21088b" />
 </p>
 
 Para poder probar que sentido de giro tiene es necesario probar los motores sin Hélice para no hacernos daño y ademas colocandole una cinta o  un papel que nos ayude a saber hacia que lado giran nuestros motores, pero antes de ello nos hace falta conectar la bateria para poder probar los motores, para ello tenemos que conectar a nuestra PDB un conector compatible con nuestra bateria, para nuestro caso será un xt60 y soldaremos las terminales + del XT60 con nuestra terminal + de nuestra PDB lo mismo con terminal - de estos 2 componentes.
 
 <p align="center">
-<img width="3000" height="1654" alt="esp32mpubuzzerpdbmotoresbateria" src="https://github.com/user-attachments/assets/5329d5c5-eafa-4314-803b-84acbe290ce6" />
+<img width="3000" height="1200" alt="esp32mpubuzzerpdbmotoresbateria" src="https://github.com/user-attachments/assets/5329d5c5-eafa-4314-803b-84acbe290ce6" />
 </p>
 
 ya casi ponemos a funcionar los motores pero necesitamos unn protocolo que haga poner a funcionar al ESC y de esta manera por fin mover los motores, para ello en la opcion de motores debajo de la opción mezclador que usamos anteriormente, estará una opcionn llamada Funcionalidades/ESC Motor aquí elegiremos el protocolo de comunicacion entre la esp32 y el ESC para ello damos click en la pestaña de protocolo y elegimos Multishot, tambien puede servir pwm, dualshot entre otros y ponemos las demás opciones como se ve en la siguiente imagen:
