@@ -79,7 +79,7 @@ En las versiones actuales de `tx_usb.cpp` y `tx.txt`, el primer canal se calcula
 
 El proyecto de PlatformIO se encuentra en `Platformio/`.
 
-- [Control-pysimverse/Platformio/platformio.ini](Platformio/platformio.ini): selecciona la placa `esp32dev`, el framework Arduino, la velocidad de monitor serial y las bibliotecas declaradas. Incluye las dependencias de la OLED y de ESP-NOW; la variante USB no usa directamente la biblioteca `EspNowRcLink`.
+- [Control-pysimverse/Platformio/platformio.ini](Control-pysimverse/Platformio/platformio.ini): selecciona la placa `esp32dev`, el framework Arduino, la velocidad de monitor serial y las bibliotecas declaradas. Incluye las dependencias de la OLED y de ESP-NOW; la variante USB no usa directamente la biblioteca `EspNowRcLink`.
 - [`Platformio/src/tx_usb.cpp`](Platformio/src/tx_usb.cpp): firmware para el modo USB/serial. Lee los joysticks, procesa los canales, muestra sus valores en la OLED y escribe las líneas `RC:` que consume el controlador Python.
 - [`Platformio/src/tx.txt`](Platformio/src/tx.txt): versión alternativa con transmisión mediante `EspNowRcLink`. También imprime los canales por serial para diagnóstico. Al tener extensión `.txt`, PlatformIO no la compila como fuente C++; debe activarse como se explica en la sección de compilación si se quiere probar este modo.
 
