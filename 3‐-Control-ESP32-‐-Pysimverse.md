@@ -77,16 +77,16 @@ En las versiones actuales de `tx_usb.cpp` y `tx.txt`, el primer canal se calcula
 
 ## Firmware y archivos del proyecto
 
-El proyecto de PlatformIO se encuentra en `Platformio/`.
+El proyecto de PlatformIO se encuentra en `Control-pysimverse/Platformio/`.
 
-- [Control-pysimverse/Platformio/platformio.ini](Control-pysimverse/Platformio/platformio.ini): selecciona la placa `esp32dev`, el framework Arduino, la velocidad de monitor serial y las bibliotecas declaradas. Incluye las dependencias de la OLED y de ESP-NOW; la variante USB no usa directamente la biblioteca `EspNowRcLink`.
-- [`Platformio/src/tx_usb.cpp`](Platformio/src/tx_usb.cpp): firmware para el modo USB/serial. Lee los joysticks, procesa los canales, muestra sus valores en la OLED y escribe las líneas `RC:` que consume el controlador Python.
-- [`Platformio/src/tx.txt`](Platformio/src/tx.txt): versión alternativa con transmisión mediante `EspNowRcLink`. También imprime los canales por serial para diagnóstico. Al tener extensión `.txt`, PlatformIO no la compila como fuente C++; debe activarse como se explica en la sección de compilación si se quiere probar este modo.
+- [`Control-pysimverse/Platformio/platformio.ini`](https://github.com/farid3312/Pysimverse-DroneESP/blob/main/Control-pysimverse/Platformio/platformio.ini): selecciona la placa `esp32dev`, el framework Arduino, la velocidad de monitor serial y las bibliotecas declaradas. Incluye las dependencias de la OLED y de ESP-NOW; la variante USB no usa directamente la biblioteca `EspNowRcLink`.
+- [`Control-pysimverse/Platformio/src/tx_usb.cpp`](https://github.com/farid3312/Pysimverse-DroneESP/blob/main/Control-pysimverse/Platformio/src/tx_usb.cpp): firmware para el modo USB/serial. Lee los joysticks, procesa los canales, muestra sus valores en la OLED y escribe las líneas `RC:` que consume el controlador Python.
+- [`Control-pysimverse/Platformio/src/tx.txt`](https://github.com/farid3312/Pysimverse-DroneESP/blob/main/Control-pysimverse/Platformio/src/tx.txt): versión alternativa con transmisión mediante `EspNowRcLink`. También imprime los canales por serial para diagnóstico. Al tener extensión `.txt`, PlatformIO no la compila como fuente C++; debe activarse como se explica en la sección de compilación si se quiere probar este modo.
 
 El código Python asociado al control y las herramientas de cámara están en el directorio raíz del repositorio, fuera de `Control-pysimverse/`:
 
-- [`../templates/esp32_controller.py`](../templates/esp32_controller.py): recibe las líneas RC por serial, convierte los ejes al rango de Pysimverse, exige throttle bajo más el interruptor 1 para armar y deja de enviar movimiento si se pierde la señal durante el tiempo de seguridad configurado. Al salir, envía comandos neutrales, ordena aterrizar y libera el puerto serial.
-- [`../misiones/camara/mission2imagecapturecontrol.py`](../misiones/camara/mission2imagecapturecontrol.py): misión separada para controlar el dron con el teclado mientras muestra el video y permite guardar capturas JPG con la tecla `Z`. **Este script no lee el control ESP32**; sus controles son `W/S`, `A/D`, flechas, `Q/E` y `Z`.
+- [`templates/esp32_controller.py`](https://github.com/farid3312/Pysimverse-DroneESP/blob/main/templates/esp32_controller.py): recibe las líneas RC por serial, convierte los ejes al rango de Pysimverse, exige throttle bajo más el interruptor 1 para armar y deja de enviar movimiento si se pierde la señal durante el tiempo de seguridad configurado. Al salir, envía comandos neutrales, ordena aterrizar y libera el puerto serial.
+- [`misiones/camara/mission2imagecapturecontrol.py`](https://github.com/farid3312/Pysimverse-DroneESP/blob/main/misiones/camara/mission2imagecapturecontrol.py): misión separada para controlar el dron con el teclado mientras muestra el video y permite guardar capturas JPG con la tecla `Z`. **Este script no lee el control ESP32**; sus controles son `W/S`, `A/D`, flechas, `Q/E` y `Z`.
 
 ## Compilar y cargar el firmware
 
