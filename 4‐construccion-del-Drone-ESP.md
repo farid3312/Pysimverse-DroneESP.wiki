@@ -283,7 +283,7 @@ Como nos podemos dar cuenta en este apartado abajo del mezclador podemos selecci
 teniendo encuenta esto hasta el momento tendriamos este circuito:
 
 <p align="center">
-<img width="3000" height="1631" alt="esp32mpubuzzerpdbmotores" src="https://github.com/user-attachments/assets/caa70150-b5e2-4b05-ab45-0b047f21088b" />
+<img width="1500" height="1431" alt="esp32mpubuzzerpdbmotores" src="https://github.com/user-attachments/assets/caa70150-b5e2-4b05-ab45-0b047f21088b" />
 </p>
 
 Para poder probar que sentido de giro tiene es necesario probar los motores sin Hélice para no hacernos daño y ademas colocandole una cinta o  un papel que nos ayude a saber hacia que lado giran nuestros motores, pero antes de ello nos hace falta conectar la bateria para poder probar los motores, para ello tenemos que conectar a nuestra PDB un conector compatible con nuestra bateria, para nuestro caso será un xt60 y soldaremos las terminales + del XT60 con nuestra terminal + de nuestra PDB lo mismo con terminal - de estos 2 componentes.
