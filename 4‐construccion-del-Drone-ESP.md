@@ -99,6 +99,18 @@ El MPU6500 incorpora un acelerómetro y un giroscopio, pero no un magnetómetro.
   <img src="https://github.com/user-attachments/assets/d5307aa0-1b0c-4db9-bfa0-8b4cbf3efec8" alt="Interfaz de configuración del IMU" width="700">
 </p>
 
+ **### Nota:  si nos damos cuenta la flecha que trae el drone deberia de apuntar hacia adelante como se ve en la imagen :
+<p align="center">
+ <img width="741" height="287" alt="image" src="https://github.com/user-attachments/assets/361bd8ba-b16a-497a-958e-b420f9c01204" />
+</p>
+
+Dado el caso esta flecha no este apuntando hacia adelante o se den cuenta que cuando mueven el MPU este se mueve de manera extraña o al contrario de como deberia moverse, se debe ajustar los parametros de pitch, Roll y yaw en el panel de configuraciones, primero iniciando por el Yaw que suele solucionarlo, aconsejablemente prueben moverlo de 90 grados o cada 45 grados, para un ejemplo mi drone se debio de ajustar a 90 grados en YAW, como se ve en la siguiente imagen:
+
+<p align="center">
+ <img width="1872" height="245" alt="image" src="https://github.com/user-attachments/assets/460edd90-87f1-4309-8ae1-8bd7e324f417" />
+</p>
+
+**
 ---
 
 ## 6. Configuración de pines mediante la CLI
