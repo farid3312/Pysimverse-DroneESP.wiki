@@ -54,6 +54,7 @@ Para evitar los reinicios inesperados observados durante las pruebas, abre el pr
 </p>
 
 ---
+### Nota: para ver la conexión circuital del Drone entrar al sitio : https://app.cirkitdesigner.com/project/94a16c54-23db-4371-9dd2-ed6dfe5b629d que tendra todas las conexiones circuitales.
 
 ## 4. Conexión del IMU (MPU6500)
 
