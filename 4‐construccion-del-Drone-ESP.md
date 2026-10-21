@@ -288,3 +288,32 @@ teniendo encuenta esto hasta el momento tendriamos este circuito:
 
 Para poder probar que sentido de giro tiene es necesario probar los motores sin Hélice para no hacernos daño y ademas colocandole una cinta o  un papel que nos ayude a saber hacia que lado giran nuestros motores, pero antes de ello nos hace falta conectar la bateria para poder probar los motores, para ello tenemos que conectar a nuestra PDB un conector compatible con nuestra bateria, para nuestro caso será un xt60 y soldaremos las terminales + del XT60 con nuestra terminal + de nuestra PDB lo mismo con terminal - de estos 2 componentes.
 
+<p align="center">
+<img width="3000" height="1654" alt="esp32mpubuzzerpdbmotoresbateria" src="https://github.com/user-attachments/assets/5329d5c5-eafa-4314-803b-84acbe290ce6" />
+</p>
+
+ya casi ponemos a funcionar los motores pero necesitamos unn protocolo que haga poner a funcionar al ESC y de esta manera por fin mover los motores, para ello en la opcion de motores debajo de la opción mezclador que usamos anteriormente, estará una opcionn llamada Funcionalidades/ESC Motor aquí elegiremos el protocolo de comunicacion entre la esp32 y el ESC para ello damos click en la pestaña de protocolo y elegimos Multishot, tambien puede servir pwm, dualshot entre otros y ponemos las demás opciones como se ve en la siguiente imagen:
+
+<p align="center">
+<img width="790" height="332" alt="image" src="https://github.com/user-attachments/assets/24a1d69f-6bd0-453d-b56d-161612c9f920" />
+</p>
+
+Como ultimo paso antes de probar los motores acabemos las conecciones para ello tomaremos un interruptor y se lo soldaremos uno de sus pines a + 5v de la PDB, el otro lo conectaremos a 5v de la esp32 y el - 5v de la PDB lo conectaremos con un GND de la esp32, esto para prender y apagar nuestro drone con este interruptor, tambien para cuidarlo de cualquier problema.
+
+<p align="center">
+<img width="376" height="347" alt="image" src="https://github.com/user-attachments/assets/43046303-49c8-4707-afb6-504744ac1b69" />
+</p>
+
+### Nota: El interruptor  debe estar apagado en las partes de pruebas de motores pues la esp32 se estaria alimentando del puerto serial, en este caso un cable usb tipoc, por lo cuál si la conectamos y tenemos la bateria conectada estariamos enviandole mas de 5v lo cuál haria que se quemará por esto tener muy presente siempre que se haga pruebas de motores o bateria se recomienda tener en 0 o apagado el suiche para no dejar pasar corriente a la esp32, si  no que funcione por el puerto serial. 
+
+Continuando el ajuste de motores, tenemos que probarlos sin Hélices por lo cuál continuaremos en la sección de motores de Betaflight y bajaremos un poco la pagina y encontraremos un recuadro en nuestra esquina inferior derecha en el cuál se nos advierte sobre los problemas de usar Hélices, porfavor leerlomuy bien.
+
+<p align="center">
+<img width="787" height="240" alt="image" src="https://github.com/user-attachments/assets/fb62c711-4caa-40b7-819d-56cbc49638bc" />
+</p>
+
+Prosiguiendo se continua moviendo el slider de entiendo los riesgos, una vez aceptados nos dará la posibilidad de mover los sliders de velocidad de nustros motores pudiendose probar uno por uno o todos a la vez usando el utimo slider llamado maestro, recomendación probar con poca velocidad, entre mas subamos el slider mas rapido giraran nuestros motores.
+
+<p align="center">
+<img width="786" height="530" alt="image" src="https://github.com/user-attachments/assets/5f9e1fca-7695-4072-8394-5aa1ce6626ad" />
+</p>
