@@ -87,9 +87,83 @@ El archivo `V3 Tri-Loop 3-inch.stl` corresponde a **una sola mano o sentido de g
 
 > **Regla práctica:** si al acelerar el dron tiende a volcarse o a girar de forma violenta nada más despegar, lo primero que hay que revisar es si una hélice está montada en el motor equivocado o si se imprimió el sentido incorrecto.
 
-### Estado del chasis y las piezas de TPU
+## Montaje del chasis y descarga de los archivos
 
-El **chasis en ABS** y las **piezas defensivas en TPU** se están desarrollando y se publicarán próximamente en este mismo repositorio de GitHub. Mientras tanto, las decisiones de material y los parámetros de impresión aquí descritos sirven como base para cuando los archivos estén disponibles.
+Con los parámetros de material resueltos, falta el paso que convierte una colección de STL en un cuadricóptero: saber **qué pieza ocupa cada posición** y en qué orden se monta. El chasis que acompaña a este proyecto está pensado para que ese orden sea casi evidente, porque cada pieza tiene una única posición posible.
+
+Los archivos STL del chasis están publicados en **Cults3D y son de descarga gratuita** — placa inferior, placa superior, separadores, patas, protectores de cámara.
+
+### Inventario de piezas impresas
+
+| Pieza | Material | Cant. | Dónde va |
+|---|---|---|---|
+| Placa inferior | ABS/ASA | 1 | Base estructural del dron |
+| Placa superior | ABS/ASA | 1 | Tapa roja, sobre los separadores |
+| Separador Ø6,5 × 20 mm | ABS | 4 | Entre las dos placas, en las esquinas del cuerpo |
+| Pata A-frame de 22 mm | TPU 95A | 4 | Debajo de la placa inferior |
+| Pata rígida 12 × 12 × 4 mm | ABS | 4 | Alternativa a la pata de TPU |
+| Protector de cámara | TPU 95A | 2 | A los lados de la cuña frontal |
+| Soporte de antena SMA | TPU 95A | 1 | Borde trasero de la placa superior |
+
+### La placa inferior: el mapa del dron
+
+La placa inferior es la pieza que define la geometría de todo el conjunto, y sus zonas están diferenciadas:
+
+- **Las cuatro puntas de los brazos** llevan el patrón de montaje del motor: tres agujeros de Ø2,4 mm sobre un círculo de Ø11,55 mm más uno central, que coinciden con los tres agujeros M1,7 en Ø11,8 de los motores 1503.
+- **El centro** aloja el patrón de stack de 30,5 × 30,5 mm y deja libre una bahía de **45,5 × 39,5 × 20 mm** entre los separadores, suficiente para una PDB de 37 × 37 mm.
+- **La cuña delantera** es el soporte de cámara: una rampa a 30° con una ranura de 19,5 mm de ancho, pensada para que la cámara nano entre por arriba y quede inclinada hacia el frente.
+- **Las ranuras de 4 × 16 mm** a ambos lados del centro son el paso de la correa de batería.
+- **La cara inferior** lleva los cuatro canales de cables de 4 mm de ancho y 1,2 mm de profundidad, por donde se enrutan los hilos de los motores hacia el centro.
+- **La cara superior** lleva las vigas de 1,2 mm que dan rigidez a los brazos sin añadir masa.
+
+Conviene tener claro desde el principio qué cara es cuál: **las vigas miran hacia arriba y los canales hacia el suelo**. Esa es también la orientación correcta de impresión, de modo que la pieza sale de la cama ya en su posición de trabajo.
+
+### La placa superior y los separadores
+
+La placa superior cierra el conjunto sobre los cuatro separadores de 20 mm, que se sitúan en las esquinas del cuerpo (a 52 × 46 mm entre centros). Lleva la misma escotadura en U que la cuña de cámara, para que la cámara pueda sobresalir sin chocar, las ranuras de correa alineadas con las de la placa inferior y dos agujeros extra en el borde trasero para el soporte de antena.
+
+Los separadores se imprimen **de pie**, uno al lado del otro: al quedar las capas perpendiculares al eje del pilar, soportan mucho mejor la compresión del apriete que si formasen parte de la placa.
+
+### Las piezas de TPU: dónde está el golpe
+
+El TPU no sustituye al ABS, lo complementa en los puntos donde el dron recibe impacto:
+
+- **Las patas A-frame** van debajo de la placa inferior, en los agujeros de las cuatro esquinas interiores. Su forma triangular con ventana es deliberada: al aterrizar, las costillas se deforman y absorben la energía en lugar de transmitirla al brazo. Se fijan con un M2 × 8 que rosca directamente en el TPU.
+- **Los protectores de cámara** se montan por fuera de las paredes de la cuña y sobresalen unos 5 mm por delante de la lente, de modo que un impacto frontal golpea el TPU antes que la óptica. Reutilizan los mismos tornillos de la cámara, que pasan a M2 × 12.
+- **El soporte de antena** se atornilla al borde trasero de la placa superior con dos M2 y ofrece un agujero de Ø6,4 mm para un conector SMA de panel: el punto donde el cable de la antena sale del chasis sin quedar tirante.
+
+### Secuencia de montaje
+
+1. **Patas de TPU** bajo la placa inferior (antes que nada: después el stack estorba el acceso).
+2. **PDB sobre la placa inferior**, en el patrón de 30,5, con tornillos M3 desde abajo y arandelas blandas.
+3. **ESP32 encima de la PDB**, sobre separadores de nylon de 5 mm.
+4. **Cámara en la cuña**, a 30°, con los protectores de TPU y M2 × 12.
+5. **Cables de motor** por los canales inferiores de los brazos, con una brida en cada uno.
+6. **VTX y receptor** en la zona trasera de la bahía, dejando libre el paso de la correa.
+7. **Separadores de 20 mm y placa superior**, con M3 × 30 y tuerca por debajo.
+8. **Soporte de antena** en el borde trasero de la tapa, con la antena ya montada.
+9. **Motores**: directos con M2, o con el kit de abrazadera y sus seis M3 por motor.
+10. **Hélices**, comprobando el sentido de giro de cada motor antes de montarlas.
+11. **Batería** sobre la placa superior, centrada, con la correa por las ranuras.
+
+### Tornillería necesaria
+
+| Unión | Tornillo | Cantidad |
+|---|---|---|
+| Separadores y tapa | M3 × 30 + tuerca | 4 |
+| PDB a placa inferior | M3 × 8 | 4 |
+| FC sobre PDB | M3 × 8 (nylon 5 mm) | 4 |
+| Cámara y protectores | M2 × 12 | 2 |
+| Patas de TPU | M2 × 8 (autorroscante) | 4 |
+| Soporte de antena | M2 × 8 | 2 |
+
+### Descarga de los archivos
+
+Los STL del chasis completo —placas, separadores, patas, protectores, soporte de antena y kit de abrazadera— están disponibles **de forma gratuita en Cults3D**:
+
+**[Chasis FPV 3,5" — descarga gratuita en Cults3D](https://cults3d.com/:5236705)**
+
+Cada pieza se descarga por separado, ya orientada para imprimirse sin soportes, de modo que basta con laminar y repetir las que van por unidades (cuatro separadores, cuatro patas, dos protectores).
 
 ### Consejos generales que aplican a todos los materiales
 
