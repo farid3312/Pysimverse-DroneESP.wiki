@@ -146,7 +146,7 @@ El TPU no sustituye al ABS, lo complementa en los puntos donde el dron recibe im
 6. **VTX y receptor** en la zona trasera de la bahía, dejando libre el paso de la correa.
 7. **Separadores de 20 mm y placa superior**, con M3 × 30 y tuerca por debajo.
 8. **Soporte de antena** en el borde trasero de la tapa, con la antena ya montada.
-9. **Motores**: directos con M2, o con el kit de abrazadera y sus seis M3 por motor.
+9. **Motores**: directos con M2.
 10. **Hélices**, comprobando el sentido de giro de cada motor antes de montarlas.
 11. **Batería** sobre la placa superior, centrada, con la correa por las ranuras.
 
@@ -167,7 +167,7 @@ El TPU no sustituye al ABS, lo complementa en los puntos donde el dron recibe im
 
 ### Descarga de los archivos
 
-Los STL del chasis completo —placas, separadores, patas, protectores, soporte de antena y kit de abrazadera— están disponibles **de forma gratuita en Cults3D**:
+Los STL del chasis completo —placas, separadores, patas, protectores, soporte de antena, están disponibles **de forma gratuita en Cults3D**:
 
 **[Chasis Drone ESP" — descarga gratuita en Cults3D](https://cults3d.com/:5236705)**
 
