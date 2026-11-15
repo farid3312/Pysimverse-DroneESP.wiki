@@ -93,6 +93,10 @@ Con los parámetros de material resueltos, falta el paso que convierte una colec
 
 Los archivos STL del chasis están publicados en **Cults3D y son de descarga gratuita** — placa inferior, placa superior, separadores, patas, protectores de cámara.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/28cde59f-40f8-4496-8356-a14bb30c378f" alt="ESP32-S3" width="300">
+</p>
+
 ### Inventario de piezas impresas
 
 | Pieza | Material | Cant. | Dónde va |
@@ -152,16 +156,20 @@ El TPU no sustituye al ABS, lo complementa en los puntos donde el dron recibe im
 |---|---|---|
 | Separadores y tapa | M3 × 30 + tuerca | 4 |
 | PDB a placa inferior | M3 × 8 | 4 |
-| FC sobre PDB | M3 × 8 (nylon 5 mm) | 4 |
+| ESP32 sobre PDB | M3 × 8 (nylon 5 mm) | 4 |
 | Cámara y protectores | M2 × 12 | 2 |
 | Patas de TPU | M2 × 8 (autorroscante) | 4 |
 | Soporte de antena | M2 × 8 | 2 |
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/490c4609-52fe-43dd-a9d5-8b7b180b53b9" alt="ESP32-S3" width="300">
+</p>
 
 ### Descarga de los archivos
 
 Los STL del chasis completo —placas, separadores, patas, protectores, soporte de antena y kit de abrazadera— están disponibles **de forma gratuita en Cults3D**:
 
-**[Chasis FPV 3,5" — descarga gratuita en Cults3D](https://cults3d.com/:5236705)**
+**[Chasis Drone ESP" — descarga gratuita en Cults3D](https://cults3d.com/:5236705)**
 
 Cada pieza se descarga por separado, ya orientada para imprimirse sin soportes, de modo que basta con laminar y repetir las que van por unidades (cuatro separadores, cuatro patas, dos protectores).
 
